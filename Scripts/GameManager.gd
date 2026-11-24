@@ -21,7 +21,7 @@ func zerar_pontuacao() -> void:
 	pontuacao_da_run = 0
 
 func trocar_pra_gameover() -> void:
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(1.5).timeout
 	
 	# Muda de cena perfeitamente
 	get_tree().change_scene_to_file("res://Scenes/gameover.tscn")

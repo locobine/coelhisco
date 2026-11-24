@@ -1,0 +1,77 @@
+extends Area2D
+class_name Walker
+
+@export var velocidade: float = 150.0
+
+@onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
+@onready var raycast_chao: RayCast2D = $RayCastChao     # RayCast central para colar no chão
+@onready var raycast_frente: RayCast2D = $RayCastFrente # RayCast posicionado mais à frente para ver o abismo
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+@export var offset_padding_pes: float = 5.0
+
+var direcao: float = 1.0 # 1 para a direita, -1 para a esquerda
+
+func _ready() -> void:
+	# Garante que os RayCasts detetam colisões logo no início
+	raycast_chao.enabled = true
+	raycast_frente.enabled = true
+
+func _process(delta: float) -> void:
+	_atualizar_posicao_no_chao()
+	_verificar_abismo()
+	_mover(delta)
+
+func _mover(delta: float) -> void:
+	# Move o inimigo no eixo X baseado na direção e velocidade
+	position.x += direcao * velocidade * delta
+
+func _verificar_abismo() -> void:
+	# Se o RayCast da frente não estiver a colidir, significa que o chão acabou
+	if not raycast_frente.is_colliding():
+		_inverter_direcao()
+
+func _inverter_direcao() -> void:
+	direcao *= -1.0
+	
+	# Inverte visualmente o sprite (funciona tanto para Sprite2D como AnimatedSprite2D)
+	sprite.flip_h = (direcao == -1.0)
+	
+	# Move o RayCast da frente para o lado oposto (se estava em x=20, vai para x=-20)
+	raycast_frente.position.x *= -1.0
+
+func _atualizar_posicao_no_chao() -> void:
+	# Usa o RayCast central para colar o inimigo verticalmente ao chão
+	if raycast_chao.is_colliding():
+		var ponto_colisao = raycast_chao.get_collision_point()
+		
+		# 1. Obtém a animação atual e o frame atual que está a passar
+		var anim_atual = sprite.animation
+		var frame_atual = sprite.frame
+		
+		# 2. Pega na textura desse frame específico
+		var textura = sprite.get_sprite_frames().get_frame_texture(anim_atual, frame_atual)
+		
+		if textura:
+			# 3. Calcula metade da altura da sprite (considerando também a escala do nó se a alteraste)
+			var metade_da_altura = (textura.get_size().y * sprite.scale.y) / 2.0
+			
+			# 4. Ajusta a posição global: o centro do inimigo fica "metade da altura" ACIMA do chão
+			global_position.y = ponto_colisao.y - metade_da_altura + offset_padding_pes
+		else:
+			# Caso falhe por algum motivo na leitura da textura, usa um valor padrão aproximado
+			global_position.y = ponto_colisao.y
+
+func _on_body_entered(body: Node2D) -> void:
+	# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
+	if body.has_method("getIsDashing") and body.getIsDashing():
+		if body.has_method("addPontosEnemyKilled"):
+			body.addPontosEnemyKilled()
+		queue_free()
+	elif body.has_method("morrer"):
+		body.morrer()
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	if player and player.has_method("zeraCombo"):
+		player.zeraCombo()
+	queue_free()

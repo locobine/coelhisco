@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwwaw8inaep8d"
-path="res://.godot/imported/Coelhisco idle.png-dd62adb84ea764c41f7662080e1fe2b5.ctex"
+uid="uid://di6h4t8dn7aqu"
+path="res://.godot/imported/lapis_placeholder.png-9f34323fcdfb237c646dc96ac560779d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Spritesheets/Coelho/Coelhisco idle.png"
-dest_files=["res://.godot/imported/Coelhisco idle.png-dd62adb84ea764c41f7662080e1fe2b5.ctex"]
+source_file="res://Spritesheets/Resources/lapis_placeholder.png"
+dest_files=["res://.godot/imported/lapis_placeholder.png-9f34323fcdfb237c646dc96ac560779d.ctex"]
 
 [params]
 

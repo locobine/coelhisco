@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cg6i25j7ce0eo"]
 
-[ext_resource type="Texture2D" uid="uid://bwwaw8inaep8d" path="res://Spritesheets/Coelho/Coelhisco idle.png" id="1_fg4p2"]
 [ext_resource type="Script" uid="uid://b8xlqaj2ei75b" path="res://Scripts/gameover.gd" id="1_qpupn"]
+[ext_resource type="Texture2D" uid="uid://obcydm54d6ug" path="res://Spritesheets/Coelho/Coelhisco - idle.png" id="2_qpupn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2oltb"]
 font_size = 51
@@ -34,7 +34,7 @@ vertical_alignment = 1
 
 [node name="CoelhiscoIdle" type="Sprite2D" parent="CanvasLayer" unique_id=1365782842]
 position = Vector2(546, 523)
-texture = ExtResource("1_fg4p2")
+texture = ExtResource("2_qpupn")
 
 [node name="Best" type="Label" parent="CanvasLayer" unique_id=813786073]
 offset_left = 889.0

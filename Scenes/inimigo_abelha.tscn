@@ -19,7 +19,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 20.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_arp66"]
@@ -30,6 +30,7 @@ height = 56.0
 script = ExtResource("1_eumah")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1620732853]
+position = Vector2(30, 28)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_0cr4r")
 autoplay = "default"
@@ -38,4 +39,7 @@ autoplay = "default"
 position = Vector2(-6, 1)
 shape = SubResource("CapsuleShape2D_arp66")
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=744564779]
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

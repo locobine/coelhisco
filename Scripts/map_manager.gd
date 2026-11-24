@@ -12,15 +12,18 @@ extends Node2D
 var proxima_posicao_x: float = 0.0
 var blocos_ativos: Array[Node2D] = []
 
-@onready var player = $"../Character" # Ajuste o caminho até o seu nó do Player
+# Guarda a referência do último template gerado para evitar repetição sequencial
+var ultimo_template: PackedScene = null
+
+@onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
 
 func _ready() -> void:
 	# 1. Primeiro, gera obrigatoriamente a base inicial fixa
 	if bloco_inicial:
 		gerar_bloco(bloco_inicial)
+		ultimo_template = bloco_inicial # Considera a base como o último gerado
 	
 	# 2. Depois, preenche o resto do mapa com blocos aleatórios
-	# Começa o loop em 1 porque o primeiro bloco (índice 0) já foi a base inicial
 	for i in range(1, blocos_iniciais):
 		gerar_bloco_aleatorio()
 
@@ -30,11 +33,22 @@ func _process(_delta: float) -> void:
 		gerar_bloco_aleatorio()
 		limpar_blocos_antigos()
 
-# Função auxiliar para sortear um bloco e criá-lo
+# Função auxiliar para sortear um bloco e criá-á-lo (evitando repetir o anterior)
 func gerar_bloco_aleatorio() -> void:
 	if templates_modulos.is_empty():
 		return
+	
+	# Se houver apenas 1 opção cadastrada, não há como escolher outro diferente
+	if templates_modulos.size() == 1:
+		gerar_bloco(templates_modulos[0])
+		return
+
 	var template_sorteado: PackedScene = templates_modulos.pick_random()
+	
+	# Loop de segurança caso caia no mesmo do anterior
+	while template_sorteado == ultimo_template:
+		template_sorteado = templates_modulos.pick_random()
+		
 	gerar_bloco(template_sorteado)
 
 # Função principal que faz o trabalho físico de spawn e encaixe
@@ -47,11 +61,14 @@ func gerar_bloco(template: PackedScene) -> void:
 	add_child(novo_bloco)
 	blocos_ativos.append(novo_bloco)
 	
+	# Atualiza o último template gerado
+	ultimo_template = template
+	
 	# Encontra o Marker2D ("PontoDeSaida") dentro do bloco gerado
 	var ponto_saida = novo_bloco.get_node("PontoDeSaida") as Marker2D
 	
 	# Atualiza o X acumulado para o próximo bloco saber onde se colar
-	proxima_posicao_x += ponto_saida.position.x
+	proxima_posicao_x += ponto_saida.position.x + player.getSpeedIncrease()
 
 func limpar_blocos_antigos() -> void:
 	if blocos_ativos.size() > blocos_iniciais + 2:

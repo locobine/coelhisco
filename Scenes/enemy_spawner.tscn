@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c5l1eur352s0o"]
+
+[ext_resource type="Texture2D" uid="uid://dapfyoxgaexni" path="res://Spritesheets/Resources/spawn image.png" id="1_4l55s"]
+[ext_resource type="Script" uid="uid://dql32a7pst3qi" path="res://Scripts/enemy_spawner.gd" id="1_8h7h8"]
+
+[node name="Enemy_Spawner" type="Node2D" unique_id=733692728]
+script = ExtResource("1_8h7h8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1915205076]
+texture = ExtResource("1_4l55s")

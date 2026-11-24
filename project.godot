@@ -34,6 +34,7 @@ project/assembly_name="Movimentation the Game"
 [global_group]
 
 Player=""
+Chao=""
 
 [input]
 

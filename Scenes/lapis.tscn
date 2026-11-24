@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dvqq5u8xechw1"]
+
+[ext_resource type="Texture2D" uid="uid://di6h4t8dn7aqu" path="res://Spritesheets/Resources/lapis_placeholder.png" id="1_kls7d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_23o0p"]
+radius = 3.0
+
+[node name="lapis" type="Area2D" unique_id=72537612]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=538574623]
+position = Vector2(59, -49)
+texture = ExtResource("1_kls7d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1740848779]
+shape = SubResource("CircleShape2D_23o0p")

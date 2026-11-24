@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cjfwf6a5abjub"]
+
+[ext_resource type="Script" uid="uid://d4i6mc061883d" path="res://Scripts/inimigo_caminhante.gd" id="1_3dvls"]
+[ext_resource type="Texture2D" uid="uid://dsbae5oujnf22" path="res://Spritesheets/Inimigos/Capivara1.png" id="2_dt5i7"]
+[ext_resource type="Texture2D" uid="uid://bvdy3lqk7mwrm" path="res://Spritesheets/Inimigos/Capivara2.png" id="3_iuxol"]
+[ext_resource type="Texture2D" uid="uid://do2bowjdgsesk" path="res://Spritesheets/Inimigos/Capivara3.png" id="4_fsu0k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8gbba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dt5i7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_iuxol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fsu0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_iuxol")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8h7h8"]
+
+[node name="inimigo_caminhante" type="Area2D" unique_id=1477987718]
+script = ExtResource("1_3dvls")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=211734723]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_8gbba")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1313325093]
+scale = Vector2(2.8800018, 3.68)
+shape = SubResource("RectangleShape2D_8h7h8")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=431802179]
+
+[node name="RayCastChao" type="RayCast2D" parent="." unique_id=54428319]
+target_position = Vector2(0, 100)
+collision_mask = 2
+
+[node name="RayCastFrente" type="RayCast2D" parent="." unique_id=911078954]
+position = Vector2(32, 0)
+target_position = Vector2(0, 100)
+collision_mask = 2
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

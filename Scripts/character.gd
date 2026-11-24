@@ -2,15 +2,16 @@ extends CharacterBody2D
 
 var speed_atual = 450.0
 const CHAIN_MAX_LENGTH = 750.0
-const JUMP_VELOCITY = -450.0
+const JUMP_VELOCITY = -600.0
 const MAX_JUMPS = 2
+const JUMP_CUT_MULTIPLIER: float = 0.4 # Quanto menor, mais seco/baixo é o pulo ao soltar o botão rapidamente (experimente entre 0.3 e 0.5)
 
 const DASH_SPEED = 200.0
-const DASH_DURATION = 0.8
+const DASH_DURATION = 0.5
 const DASH_COOLDOWN_MAX = 2.0  # Tempo de espera em segundos entre um dash e outro
 var dash_cooldown_timer = 0.0  # Cronômetro que vai diminuindo até chegar a 0
 
-const HOOK_COOLDOWN_MAX = 0.7
+const HOOK_COOLDOWN_MAX = 0.5
 var hook_cooldown_timer = 0.0
 
 const SLIDE_DURATION = 0.5
@@ -37,9 +38,9 @@ var chain_velocity := Vector2(0,0)
 var altura_normal : float
 var posicao_y_normal : float
 const ALTURA_SLIDE = 30.0    # Nova altura/tamanho vertical durante o slide
-const OFFSET_Y_SLIDE = 40.0  # Deslocamento para baixo (deve ser metade da diferença de altura)
+const OFFSET_Y_SLIDE = 50.0  # Deslocamento para baixo (deve ser metade da diferença de altura)
 
-
+var comboInimigosKilled: int = 0
 var pontuacao: float = 0.0
 @onready var label_pontuacao = $"../CanvasLayer/LabelPontuacao" # Ajuste o caminho para a sua UI
 
@@ -84,6 +85,7 @@ func _input(event: InputEvent) -> void:
 				soltar_corrente()
 
 func _physics_process(delta: float) -> void:
+	var pontos_deste_frame := 0.0
 	if global_position.y > 1580:
 		morrer()
 	if dash_cooldown_timer > 0:
@@ -107,7 +109,7 @@ func _physics_process(delta: float) -> void:
 			chain_velocity.y *= 0.55
 		else:
 			# Pulling up is stronger
-			chain_velocity.y *= 1.65
+			chain_velocity.y *= 2.65
 	else:
 		# Not hooked -> no chain velocity
 		chain_velocity = Vector2(0,0)
@@ -116,6 +118,8 @@ func _physics_process(delta: float) -> void:
 	velocity += chain_velocity
 	
 	if is_dashing:
+		if Input.is_action_just_pressed("Dash"):
+			is_dashing = false
 		dashTimer -= delta
 		#velocity.x = DASH_SPEED
 		velocity.x = speed_atual + DASH_SPEED
@@ -124,6 +128,12 @@ func _physics_process(delta: float) -> void:
 			is_dashing = false
 		
 		move_and_slide()
+		pontos_deste_frame = velocity.x * delta * 0.1
+		pontuacao += pontos_deste_frame
+
+	# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
+		if is_instance_valid(label_pontuacao):
+			label_pontuacao.text = "  SCORE\n    " + str(floor(pontuacao))
 		return
 	
 	if is_sliding:
@@ -156,6 +166,9 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 			jump_count += 1
 			no_chao = false # Desgruda do chão imediatamente ao pular
+	
+	if Input.is_action_just_released("Jump") and velocity.y < 0:
+		velocity.y *= JUMP_CUT_MULTIPLIER
 		
 	if Input.is_action_just_pressed("Dash") and dash_cooldown_timer <= 0 and !is_hooking and !is_sliding:
 		start_dash()
@@ -175,12 +188,13 @@ func _physics_process(delta: float) -> void:
 	# --- SISTEMA DE PONTUAÇÃO ESTILO ROBOT UNICORN ATTACK ---
 	# velocity.x * delta dá exatamente quantos pixels o player andou neste frame.
 	# Multiplicamos por 0.1 para equilibrar o valor e não deixar os números grandes demais rápido demais.
-	var pontos_deste_frame = velocity.x * delta * 0.1
+	pontos_deste_frame = velocity.x * delta * 0.1
 	pontuacao += pontos_deste_frame
 
 	# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
 	if is_instance_valid(label_pontuacao):
 		label_pontuacao.text = "  SCORE\n    " + str(floor(pontuacao))
+
 
 func verificar_chao_com_raycast() -> void:
 	# Só checa o chão se o jogador estiver caindo ou parado verticalmente (ajuda no pulo)
@@ -190,15 +204,20 @@ func verificar_chao_com_raycast() -> void:
 		# Calcula a distância atual entre o Player e o ponto de colisão
 		var distancia_atual = ponto_colisao_y - global_position.y
 		
+		var offset_padding_pes: float = 5.0
+		# Desconta o espaço vazio para focar no pé real do personagem
+		var distancia_real_alvo = distancia_alvo_chao - offset_padding_pes
+		
 		# Se estiver perto o suficiente do chão, ativa o estado de "no_chao"
-		if distancia_atual <= distancia_alvo_chao + 5.0: # Margem de erro de 5px
+		if distancia_atual <= distancia_real_alvo + 5.0: # Margem de erro de 5px
 			no_chao = true
 			velocity.y = 0
-			# Ajusta a posição Y do jogador perfeitamente para ele não afundar nem flutuar
-			global_position.y = ponto_colisao_y - distancia_alvo_chao
+			# Ajusta a posição Y do jogador compensando o espaço vazio para o pé encostar perfeitamente
+			global_position.y = ponto_colisao_y - distancia_real_alvo
 			return
 			
 	no_chao = false
+
 
 func verificar_colisao_parede() -> void:
 	# Como usamos o move_and_slide(), se o player bater de frente numa parede, 
@@ -239,8 +258,7 @@ func atirar_corrente() -> void:
 		is_hooking = true
 
 func morrer() -> void:
-	print("O Player morreu!")
-	
+	sprite.play("Death")
 	# 1. Envia a pontuação para o script global
 	GameManager.atualizar_pontuacao(pontuacao)
 	
@@ -279,6 +297,7 @@ func start_slide():
 	collision_shape.position.y = posicao_y_normal + OFFSET_Y_SLIDE
 
 func end_slide():
+	raycastTeto.force_raycast_update()
 	if !raycastTeto.is_colliding():
 		is_sliding = false
 		if collision_shape.shape is CapsuleShape2D:
@@ -288,6 +307,8 @@ func end_slide():
 		
 	# Restaura a posição original da colisão
 		collision_shape.position.y = posicao_y_normal
+	else:
+		slideTimer = SLIDE_DURATION
 	
 
 func getIsDashing() -> bool:
@@ -296,6 +317,14 @@ func getIsDashing() -> bool:
 	else:
 		return false
 
-func addPontos(pontos: float) -> void:
-	pontuacao += pontos
+func addPontosEnemyKilled() -> void:
+	comboInimigosKilled += 1
+	pontuacao += 100 * comboInimigosKilled
 	dash_cooldown_timer = 0.0     #reseta dash
+	dashTimer = DASH_DURATION
+
+func zeraCombo() -> void:
+	comboInimigosKilled = 0
+
+func getSpeedIncrease() -> float:
+	return speed_atual - 450
