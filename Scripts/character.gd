@@ -162,7 +162,17 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump"):
 		if no_chao or jump_count < MAX_JUMPS:
 			#if sprite.animation != "Jumping":
-			sprite.play("Jumping")
+			if jump_count == 0:
+				sprite.play("Jumping")
+			else:
+				var whichJump = randi_range(0, 2)
+				match whichJump:
+					0:
+						sprite.play("DJump1")
+					1:
+						sprite.play("DJump2")
+					2:
+						sprite.play("DJump3")
 			velocity.y = JUMP_VELOCITY
 			jump_count += 1
 			no_chao = false # Desgruda do chão imediatamente ao pular

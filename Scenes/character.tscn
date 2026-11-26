@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://c1iookngvxeh4" path="res://Scripts/character.gd" id="1_ejsiy"]
 [ext_resource type="Texture2D" uid="uid://bfviewmw01dv8" path="res://Spritesheets/Coelho/Coelhisco - fall 1.png" id="2_s7tkn"]
 [ext_resource type="Texture2D" uid="uid://dmt3v0ag612iq" path="res://Spritesheets/Coelho/Coelhisco - fall 2.png" id="3_nw3qc"]
+[ext_resource type="Texture2D" uid="uid://dlryvlkoxudb0" path="res://Spritesheets/Coelho/Coelhisco truque_1_DJump -f1.png" id="3_vl1po"]
 [ext_resource type="Texture2D" uid="uid://dur1aka0xe6tg" path="res://Spritesheets/Coelho/Coelhisco - jump 1.png" id="4_l1rcp"]
 [ext_resource type="Texture2D" uid="uid://84mxbs2iooyd" path="res://Spritesheets/Coelho/Coelhisco - fall 3.png" id="4_rtvxd"]
 [ext_resource type="Texture2D" uid="uid://devutuebeaill" path="res://Spritesheets/Coelho/Coelhisco - truque 1 DoubleJump.png" id="5_1g2gg"]
+[ext_resource type="Texture2D" uid="uid://cch05y3b37a4e" path="res://Spritesheets/Coelho/Coelhisco truque_2_DJump - f1.png" id="5_bagv5"]
 [ext_resource type="Texture2D" uid="uid://c7xa636d85e5x" path="res://Spritesheets/Coelho/Coelhisco - jump 2.png" id="5_le1tg"]
 [ext_resource type="Texture2D" uid="uid://b03lkve1vpjxd" path="res://Spritesheets/Coelho/Coelhisco - jump 3.png" id="6_2daya"]
 [ext_resource type="Texture2D" uid="uid://cxkkfqu2ectxm" path="res://Spritesheets/Coelho/Coelhisco - truque 2 DoubleJump.png" id="6_4kq8q"]
+[ext_resource type="Texture2D" uid="uid://cg2368ct6sqf8" path="res://Spritesheets/Coelho/Coelhisco truque_3_DJump -f1.png" id="7_25xpv"]
 [ext_resource type="Texture2D" uid="uid://cdm37eba2u2ro" path="res://Spritesheets/Coelho/Coelhisco - run 1.png" id="7_mvyft"]
 [ext_resource type="Texture2D" uid="uid://ejp7wv3nksre" path="res://Spritesheets/Coelho/Coelhisco - truque 3 DoubleJump.png" id="7_px0br"]
 [ext_resource type="Texture2D" uid="uid://btq24ditx6mh7" path="res://Spritesheets/Coelho/Coelhisco - voadora 1.png" id="8_0wngn"]
@@ -31,25 +34,34 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_vl1po")
+}, {
+"duration": 1.0,
 "texture": ExtResource("5_1g2gg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DJump1",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("5_bagv5")
+}, {
+"duration": 1.0,
 "texture": ExtResource("6_4kq8q")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DJump2",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("7_25xpv")
+}, {
+"duration": 1.0,
 "texture": ExtResource("7_px0br")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DJump3",
 "speed": 5.0
 }, {
@@ -185,7 +197,7 @@ position = Vector2(0, 22)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1710414656]
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_23o0p")
-animation = &"Falling"
+animation = &"DJump1"
 autoplay = "Running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416090841]
