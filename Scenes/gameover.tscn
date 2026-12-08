@@ -1,13 +1,31 @@
 [gd_scene format=3 uid="uid://cg6i25j7ce0eo"]
 
 [ext_resource type="Script" uid="uid://b8xlqaj2ei75b" path="res://Scripts/gameover.gd" id="1_qpupn"]
-[ext_resource type="Texture2D" uid="uid://obcydm54d6ug" path="res://Spritesheets/Coelho/Coelhisco - idle.png" id="2_qpupn"]
+[ext_resource type="Texture2D" uid="uid://7q6xrt4m1v4r" path="res://Spritesheets/Assets/BackGround_Papel.png" id="2_2oltb"]
+[ext_resource type="Texture2D" uid="uid://bec143lhrjrie" path="res://Spritesheets/Coelho/defeat4.png" id="3_vnjje"]
+[ext_resource type="Texture2D" uid="uid://11iydswuh6po" path="res://Spritesheets/Coelho/defeat5.png" id="4_6kwjr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2oltb"]
 font_size = 51
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0cr4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vnjje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6kwjr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qpupn"]
 font_size = 57
+font_color = Color(0, 0, 0, 1)
 
 [node name="gameover" type="Control" unique_id=944914087]
 layout_mode = 3
@@ -19,6 +37,11 @@ grow_vertical = 2
 script = ExtResource("1_qpupn")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2143027792]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1537020237]
+position = Vector2(1681.0001, 910)
+scale = Vector2(3, 3)
+texture = ExtResource("2_2oltb")
 
 [node name="Message" type="Label" parent="CanvasLayer" unique_id=1046762055]
 offset_left = 806.0
@@ -32,9 +55,11 @@ label_settings = SubResource("LabelSettings_2oltb")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CoelhiscoIdle" type="Sprite2D" parent="CanvasLayer" unique_id=1365782842]
+[node name="CoelhiscoIdle" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1536523452]
 position = Vector2(546, 523)
-texture = ExtResource("2_qpupn")
+sprite_frames = SubResource("SpriteFrames_0cr4r")
+autoplay = "default"
+frame_progress = 0.8898999
 
 [node name="Best" type="Label" parent="CanvasLayer" unique_id=813786073]
 offset_left = 889.0

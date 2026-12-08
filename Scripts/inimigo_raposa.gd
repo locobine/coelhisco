@@ -1,4 +1,4 @@
-extends Area2D
+extends Node2D
 class_name Fox
 
 # 🌟 Configurações do movimento flutuante (Podes ajustar no Inspetor)
@@ -26,7 +26,12 @@ func _process(delta: float) -> void:
 	global_position.y = posicao_y_inicial + (sin(tempo_decorrido) * amplitude)
 
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	player.zeraCombo()
+	queue_free()
+
+
+func _on_area_matavel_body_entered(body: Node2D) -> void:
 	# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
 	if body.has_method("getIsDashing") and body.getIsDashing():
 		if body.has_method("addPontosEnemyKilled"):
@@ -36,6 +41,8 @@ func _on_body_entered(body: Node2D) -> void:
 		body.morrer()
 
 
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	player.zeraCombo()
-	queue_free()
+func _on_area_morrivel_body_entered(body: Node2D) -> void:
+	if body.has_method("getIsDashing") and body.getIsDashing():
+		if body.has_method("addPontosEnemyKilled"):
+			body.addPontosEnemyKilled()
+		queue_free()

@@ -1,4 +1,4 @@
-extends Area2D
+extends Node2D
 class_name Walker
 
 @export var velocidade: float = 150.0
@@ -9,6 +9,7 @@ class_name Walker
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 @export var offset_padding_pes: float = 5.0
+@export var velocidade_rotacao_sprite: float = 15.0
 
 var direcao: float = 1.0 # 1 para a direita, -1 para a esquerda
 
@@ -19,8 +20,19 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_atualizar_posicao_no_chao()
+	_atualizar_rotacao_sprite(delta)
 	_verificar_abismo()
 	_mover(delta)
+
+func _atualizar_rotacao_sprite(delta: float) -> void:
+	var angulo_alvo: float = 0.0
+	
+	if raycast_chao.is_colliding():
+		var normal_chao: Vector2 = raycast_chao.get_collision_normal()
+		angulo_alvo = normal_chao.angle() + PI / 2.0
+		angulo_alvo = clamp(angulo_alvo, -PI / 4.0, PI / 4.0)
+	
+	sprite.rotation = lerp_angle(sprite.rotation, angulo_alvo, velocidade_rotacao_sprite * delta)
 
 func _mover(delta: float) -> void:
 	# Move o inimigo no eixo X baseado na direção e velocidade
@@ -62,8 +74,16 @@ func _atualizar_posicao_no_chao() -> void:
 			# Caso falhe por algum motivo na leitura da textura, usa um valor padrão aproximado
 			global_position.y = ponto_colisao.y
 
-func _on_body_entered(body: Node2D) -> void:
-	# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	if player and player.has_method("zeraCombo"):
+		player.zeraCombo()
+	queue_free()
+
+
+
+func _on_area_matavel_body_entered(body: Node2D) -> void:
+		# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
 	if body.has_method("getIsDashing") and body.getIsDashing():
 		if body.has_method("addPontosEnemyKilled"):
 			body.addPontosEnemyKilled()
@@ -71,7 +91,9 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body.has_method("morrer"):
 		body.morrer()
 
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	if player and player.has_method("zeraCombo"):
-		player.zeraCombo()
-	queue_free()
+
+func _on_area_morrivel_body_entered(body: Node2D) -> void:
+	if body.has_method("getIsDashing") and body.getIsDashing():
+		if body.has_method("addPontosEnemyKilled"):
+			body.addPontosEnemyKilled()
+		queue_free()

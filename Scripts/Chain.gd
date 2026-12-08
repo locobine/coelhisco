@@ -7,7 +7,7 @@ extends Node2D
 var direction := Vector2(0,0)	# The direction in which the chain was shot
 var tip := Vector2(0,0)			# The global position the tip should be in
 
-const SPEED = 50	# The speed with which the chain moves
+const SPEED = 80	# The speed with which the chain moves
 const RETRACT_SPEED = 100 # Velocidade de recolhimento (mais rápida que o disparo)
 
 var flying = false	# Whether the chain is moving through the air
@@ -76,11 +76,13 @@ func _process(_delta: float) -> void:
 # Every physics frame we update the tip position
 func _physics_process(_delta: float) -> void:
 	if flying:
-		# `if move_and_collide()` always moves, but returns true if we did collide
 		var collision = $Tip.move_and_collide(direction * SPEED)
 		if collision:
-			hooked = true	# Got something!
-			flying = false	# Not flying anymore
+			hooked = true
+			flying = false
+			# Crava a posição exata no ponto de contato da superfície
+			tip = collision.get_position()
+			$Tip.global_position = tip
 			
 	# LÓGICA DE RETRAÇÃO:
 	if retracting:

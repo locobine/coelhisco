@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://c06rl536lvw0s" path="res://Scenes/character.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dbhdxqbes0p4f" path="res://Scenes/map_chunk_0.tscn" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://d5lk4lmwvip8" path="res://Scripts/map_manager.gd" id="3_21xkr"]
+[ext_resource type="Script" uid="uid://cam7bjlywevee" path="res://Scripts/camera_2d.gd" id="3_hptm8"]
 [ext_resource type="PackedScene" uid="uid://m3ftynbsuldb" path="res://Scenes/map_chunk_1.tscn" id="5_344ge"]
 [ext_resource type="PackedScene" uid="uid://bpvkpfhhf8tm0" path="res://Scenes/map_chunk_2.tscn" id="6_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://16nkgg8b5ae6" path="res://Scenes/map_chunk_3.tscn" id="7_hptm8"]
 [ext_resource type="PackedScene" uid="uid://cfjr5iwmkdo37" path="res://Scenes/map_chunk_4.tscn" id="8_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://0l0rrxamr8yt" path="res://Scenes/map_chunk_5.tscn" id="9_ynf5e"]
 
 [node name="main" type="Node" unique_id=1520624880]
 
@@ -24,17 +26,20 @@ offset = Vector2(0, -315)
 z_index = 1
 position = Vector2(-130, 261)
 
-[node name="Camera2D" type="Camera2D" parent="Character" unique_id=198749998]
-position = Vector2(254, 0)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=198749998]
+position = Vector2(124, 261)
+process_callback = 0
+script = ExtResource("3_hptm8")
 
 [node name="MapManager" type="Node2D" parent="." unique_id=1937735461]
 script = ExtResource("3_21xkr")
 bloco_inicial = ExtResource("3_6bp64")
-templates_modulos = Array[PackedScene]([ExtResource("5_344ge"), ExtResource("6_ynf5e"), ExtResource("7_hptm8"), ExtResource("8_d1ilt")])
+templates_modulos = Array[PackedScene]([ExtResource("5_344ge"), ExtResource("6_ynf5e"), ExtResource("7_hptm8"), ExtResource("8_d1ilt"), ExtResource("9_ynf5e")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2059065256]
 
 [node name="LabelPontuacao" type="Label" parent="CanvasLayer" unique_id=804603553]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_right = 1920.0
+offset_bottom = 120.0
 text = "00000"
+horizontal_alignment = 1

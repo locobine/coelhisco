@@ -1,4 +1,4 @@
-extends Area2D
+extends Node2D
 class_name Bear
 
 @onready var raycast: RayCast2D = $RayCast2D
@@ -28,16 +28,23 @@ func _process(_delta: float) -> void:
 			global_position.y = ponto_colisao_y - metade_altura + offset_padding_pes
 
 
-func _on_body_entered(body: Node2D) -> void:
-	# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	player.zeraCombo()
+	queue_free()
+
+
+func _on_area_morrivel_body_entered(body: Node2D) -> void:
+	if body.has_method("getIsDashing") and body.getIsDashing():
+		if body.has_method("addPontosEnemyKilled"):
+			body.addPontosEnemyKilled()
+		queue_free()
+
+
+func _on_area_matavel_body_entered(body: Node2D) -> void:
+		# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
 	if body.has_method("getIsDashing") and body.getIsDashing():
 		if body.has_method("addPontosEnemyKilled"):
 			body.addPontosEnemyKilled()
 		queue_free()
 	elif body.has_method("morrer"):
 		body.morrer()
-
-
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	player.zeraCombo()
-	queue_free()

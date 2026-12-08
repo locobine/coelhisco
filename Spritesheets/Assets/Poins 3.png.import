@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cch05y3b37a4e"
-path="res://.godot/imported/Coelhisco truque_2_DJump - f1.png-f38e7b4523c99f394691a91a48d7b044.ctex"
+uid="uid://bbig35ccg5srt"
+path="res://.godot/imported/Poins 3.png-b31aeacdfc39ed835c9018c11bfe5a42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Spritesheets/Coelho/Coelhisco truque_2_DJump - f1.png"
-dest_files=["res://.godot/imported/Coelhisco truque_2_DJump - f1.png-f38e7b4523c99f394691a91a48d7b044.ctex"]
+source_file="res://Spritesheets/Assets/Poins 3.png"
+dest_files=["res://.godot/imported/Poins 3.png-b31aeacdfc39ed835c9018c11bfe5a42.ctex"]
 
 [params]
 

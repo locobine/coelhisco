@@ -7,16 +7,16 @@
 radius = 58.0
 height = 156.0
 
-[node name="inimigo_urso" type="Area2D" unique_id=2042278430]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0cr4r"]
+radius = 73.0
+height = 208.0
+
+[node name="inimigo_urso" type="Node2D" unique_id=1587583011]
 script = ExtResource("1_wwi0v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=534042579]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_3gri1")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=945154620]
-position = Vector2(6, 1)
-shape = SubResource("CapsuleShape2D_3kjun")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=505717074]
 
@@ -24,5 +24,19 @@ shape = SubResource("CapsuleShape2D_3kjun")
 target_position = Vector2(0, 200)
 collision_mask = 2
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="area_matavel" type="Area2D" parent="." unique_id=807057613]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_matavel" unique_id=945154620]
+position = Vector2(6, 1)
+shape = SubResource("CapsuleShape2D_3kjun")
+debug_color = Color(0.9912537, 0, 0.27392572, 0.41960785)
+
+[node name="area_morrivel" type="Area2D" parent="." unique_id=1918423829]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_morrivel" unique_id=217696510]
+position = Vector2(6, 0)
+shape = SubResource("CapsuleShape2D_0cr4r")
+
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="area_matavel" to="." method="_on_area_matavel_body_entered"]
+[connection signal="body_entered" from="area_morrivel" to="." method="_on_area_morrivel_body_entered"]

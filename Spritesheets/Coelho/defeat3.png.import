@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg2368ct6sqf8"
-path="res://.godot/imported/Coelhisco truque_3_DJump -f1.png-fb3877c7b6a6547a2e4957ee7e887e56.ctex"
+uid="uid://c162n4jqbgm1e"
+path="res://.godot/imported/defeat3.png-67fd9c0fc5483fa9b7594f12f95b003d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Spritesheets/Coelho/Coelhisco truque_3_DJump -f1.png"
-dest_files=["res://.godot/imported/Coelhisco truque_3_DJump -f1.png-fb3877c7b6a6547a2e4957ee7e887e56.ctex"]
+source_file="res://Spritesheets/Coelho/defeat3.png"
+dest_files=["res://.godot/imported/defeat3.png-67fd9c0fc5483fa9b7594f12f95b003d.ctex"]
 
 [params]
 

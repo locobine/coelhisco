@@ -30,11 +30,14 @@ animations = [{
 "speed": 19.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_arp66"]
-radius = 64.0
-height = 128.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_arp66"]
+radius = 53.935146
 
-[node name="inimigo_raposa" type="Area2D" unique_id=1276708625]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0cr4r"]
+radius = 9.119495
+height = 141.99998
+
+[node name="inimigo_raposa" type="Node2D" unique_id=1937755348]
 script = ExtResource("1_yu0ly")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1823394853]
@@ -43,10 +46,20 @@ sprite_frames = SubResource("SpriteFrames_0cr4r")
 autoplay = "default"
 frame_progress = 0.48504478
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2014562671]
-shape = SubResource("CapsuleShape2D_arp66")
-
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1023251585]
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="area_matavel" type="Area2D" parent="." unique_id=1395039364]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_matavel" unique_id=2014562671]
+shape = SubResource("CircleShape2D_arp66")
+debug_color = Color(0.9969023, 0, 0.18665189, 0.41960785)
+
+[node name="area_morrivel" type="Area2D" parent="." unique_id=1344347451]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_morrivel" unique_id=530015819]
+scale = Vector2(6.360001, 1)
+shape = SubResource("CapsuleShape2D_0cr4r")
+
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="area_matavel" to="." method="_on_area_matavel_body_entered"]
+[connection signal="body_entered" from="area_morrivel" to="." method="_on_area_morrivel_body_entered"]

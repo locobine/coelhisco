@@ -27,17 +27,15 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8h7h8"]
 
-[node name="inimigo_caminhante" type="Area2D" unique_id=1477987718]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cr4r"]
+
+[node name="inimigo_caminhante" type="Node2D" unique_id=995785542]
 script = ExtResource("1_3dvls")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=211734723]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_8gbba")
 autoplay = "default"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1313325093]
-scale = Vector2(2.8800018, 3.68)
-shape = SubResource("RectangleShape2D_8h7h8")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=431802179]
 
@@ -50,5 +48,19 @@ position = Vector2(32, 0)
 target_position = Vector2(0, 100)
 collision_mask = 2
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="area_matavel" type="Area2D" parent="." unique_id=1405745674]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_matavel" unique_id=1313325093]
+scale = Vector2(2.8800018, 3.68)
+shape = SubResource("RectangleShape2D_8h7h8")
+debug_color = Color(0.9954329, 0, 0.21328416, 0.41960785)
+
+[node name="area_morrivel" type="Area2D" parent="." unique_id=222089495]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_morrivel" unique_id=833731202]
+scale = Vector2(4.6000013, 5.4800005)
+shape = SubResource("RectangleShape2D_0cr4r")
+
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="area_matavel" to="." method="_on_area_matavel_body_entered"]
+[connection signal="body_entered" from="area_morrivel" to="." method="_on_area_morrivel_body_entered"]

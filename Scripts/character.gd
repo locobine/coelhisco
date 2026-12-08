@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var morreu := false
+
 var speed_atual = 450.0
 const CHAIN_MAX_LENGTH = 750.0
 const JUMP_VELOCITY = -600.0
@@ -19,6 +21,7 @@ const SLIDE_COOLDOWN_MAX = 0.5
 var slide_cooldown_timer = 0.0
 
 @export var aceleracao_por_segundo: float = 10.0
+@export var velocidade_rotacao_sprite: float = 15.0
 
 # Distância ideal que o centro/pé do player deve ficar do chão
 # Ajuste este valor baseado no tamanho do seu sprite (ex: 32 ou 64 pixels)
@@ -40,9 +43,15 @@ var posicao_y_normal : float
 const ALTURA_SLIDE = 30.0    # Nova altura/tamanho vertical durante o slide
 const OFFSET_Y_SLIDE = 50.0  # Deslocamento para baixo (deve ser metade da diferença de altura)
 
+var comboMoedasColetadas: int = 0
 var comboInimigosKilled: int = 0
 var pontuacao: float = 0.0
 @onready var label_pontuacao = $"../CanvasLayer/LabelPontuacao" # Ajuste o caminho para a sua UI
+@export var fonte_tamanho_inicial: int = 24
+@export var fonte_tamanho_maximo: int = 256
+@export var pontuacao_para_fonte_maxima: float = 100000.0 # Pontuação onde a fonte atinge o tamanho máximo
+var ultimo_tamanho_fonte: int = -1
+const VALORUPDATESCORE = 100.0
 
 @onready var sprite = $AnimatedSprite2D
 @onready var collision_shape = $CollisionShape2D
@@ -85,125 +94,137 @@ func _input(event: InputEvent) -> void:
 				soltar_corrente()
 
 func _physics_process(delta: float) -> void:
-	var pontos_deste_frame := 0.0
-	if global_position.y > 1580:
-		morrer()
-	if dash_cooldown_timer > 0:
-		dash_cooldown_timer -= delta
-	if slide_cooldown_timer > 0:
-		dash_cooldown_timer -= delta
-	if hook_cooldown_timer > 0:
-		hook_cooldown_timer -= delta
-	
-	# Atualiza o estado do chão usando o RayCast antes de qualquer lógica
-	verificar_chao_com_raycast()
-	
-	# Verifica colisão com paredes (Morte)
-	verificar_colisao_parede()
-	
-	if chain.hooked:         
-		# `to_local($Chain.tip).normalized()` is the direction that the chain is pulling
-		chain_velocity = to_local(chain.tip).normalized() * CHAIN_PULL
-		if chain_velocity.y > 0:
-			# Pulling down isn't as strong
-			chain_velocity.y *= 0.55
-		else:
-			# Pulling up is stronger
-			chain_velocity.y *= 2.65
-	else:
-		# Not hooked -> no chain velocity
-		chain_velocity = Vector2(0,0)
-		if is_hooking and chain.current_length > CHAIN_MAX_LENGTH:
-			soltar_corrente()
-	velocity += chain_velocity
-	
-	if is_dashing:
-		if Input.is_action_just_pressed("Dash"):
-			is_dashing = false
-		dashTimer -= delta
-		#velocity.x = DASH_SPEED
-		velocity.x = speed_atual + DASH_SPEED
-		velocity.y = 0 # Garante que não cai durante o dash
-		if dashTimer <= 0:
-			is_dashing = false
+	if !morreu:
+		var pontos_deste_frame := 0.0
+		if global_position.y > 1580:
+			morrer()
+		if dash_cooldown_timer > 0:
+			dash_cooldown_timer -= delta
+		if slide_cooldown_timer > 0:
+			slide_cooldown_timer -= delta
+		if hook_cooldown_timer > 0:
+			hook_cooldown_timer -= delta
 		
+		# Atualiza o estado do chão usando o RayCast antes de qualquer lógica
+		verificar_chao_com_raycast()
+		
+		# Atualiza a rotação visual do sprite com base no terreno
+		atualizar_rotacao_sprite(delta)
+		
+		# Verifica colisão com paredes (Morte)
+		verificar_colisao_parede()
+		
+		if chain.hooked:         
+			# `to_local($Chain.tip).normalized()` is the direction that the chain is pulling
+			chain_velocity = to_local(chain.tip).normalized() * CHAIN_PULL
+			if chain_velocity.y > 0:
+				# Pulling down isn't as strong
+				chain_velocity.y *= 0.55
+			else:
+				# Pulling up is stronger
+				chain_velocity.y *= 1.65
+		else:
+			# Not hooked -> no chain velocity
+			chain_velocity = Vector2(0,0)
+			if is_hooking and chain.current_length > CHAIN_MAX_LENGTH:
+				soltar_corrente()
+		velocity += chain_velocity
+		
+		if is_dashing:
+			if Input.is_action_just_pressed("Dash"):
+				is_dashing = false
+			dashTimer -= delta
+			#velocity.x = DASH_SPEED
+			velocity.x = speed_atual + DASH_SPEED
+			velocity.y = 0 # Garante que não cai durante o dash
+			if dashTimer <= 0:
+				is_dashing = false
+			
+			move_and_slide()
+			pontos_deste_frame = velocity.x * delta * 0.1
+			pontuacao += pontos_deste_frame
+
+		# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
+			atualizar_ui_pontuacao()
+			if is_instance_valid(label_pontuacao):
+				label_pontuacao.text = str(floor(pontuacao))
+			return
+		
+		if is_sliding:
+			slideTimer -= delta
+			velocity.x = speed_atual
+			if slideTimer <= 0 or !no_chao:
+				end_slide()
+			
+			move_and_slide()
+			pontos_deste_frame = velocity.x * delta * 0.1
+			pontuacao += pontos_deste_frame
+			atualizar_ui_pontuacao()
+			if is_instance_valid(label_pontuacao):
+				label_pontuacao.text = str(floor(pontuacao))
+			return
+		
+		if not no_chao:
+			velocity += get_gravity() * delta
+			if velocity.y > -1.0 and !is_hooking:    #mudando pra caindo um pouco antes de inverter, talvez?
+				sprite.play("Falling")
+		else:
+			#if dash_cooldown_timer > 0:
+				#dash_cooldown_timer = 0.0
+			if !is_sliding and !is_hooking:
+				jump_count = 0
+				sprite.play("Running")
+			else:
+				pass
+		
+		# Handle jump.
+		if Input.is_action_just_pressed("Jump"):
+			if no_chao or jump_count < MAX_JUMPS:
+				#if sprite.animation != "Jumping":
+				sprite.play("Jumping")
+				velocity.y = JUMP_VELOCITY
+				jump_count += 1
+				no_chao = false # Desgruda do chão imediatamente ao pular
+		
+		if Input.is_action_just_released("Jump") and velocity.y < 0:
+			velocity.y *= JUMP_CUT_MULTIPLIER
+			
+		if Input.is_action_just_pressed("Dash") and dash_cooldown_timer <= 0 and !is_hooking and !is_sliding:
+			start_dash()
+		
+		if Input.is_action_pressed("Slide") and !is_hooking and !is_dashing and slide_cooldown_timer <= 0:
+			if no_chao:
+				start_slide()
+			else:
+				if velocity.y < 0:
+				# Pulling down isn't as strong
+					velocity.y *= 0.95
+				else:
+				# Pulling up is stronger
+					velocity.y *= 1.05
+		
+		
+		speed_atual += aceleracao_por_segundo * delta
+		
+		if !is_dashing:
+			velocity.x = speed_atual
+		else:
+			velocity.x = speed_atual + DASH_SPEED
+
 		move_and_slide()
+		
+		# --- SISTEMA DE PONTUAÇÃO ESTILO ROBOT UNICORN ATTACK ---
+		# velocity.x * delta dá exatamente quantos pixels o player andou neste frame.
+		# Multiplicamos por 0.1 para equilibrar o valor e não deixar os números grandes demais rápido demais.
 		pontos_deste_frame = velocity.x * delta * 0.1
 		pontuacao += pontos_deste_frame
-
-	# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
-		if is_instance_valid(label_pontuacao):
-			label_pontuacao.text = "  SCORE\n    " + str(floor(pontuacao))
-		return
-	
-	if is_sliding:
-		slideTimer -= delta
-		velocity.x = speed_atual
-		if slideTimer <= 0 or !no_chao:
-			end_slide()
-		
-		move_and_slide()
-		return
-	
-	if not no_chao:
-		velocity += get_gravity() * delta
-		if velocity.y > -1.0 and !is_hooking:    #mudando pra caindo um pouco antes de inverter, talvez?
-			sprite.play("Falling")
 	else:
-		#if dash_cooldown_timer > 0:
-			#dash_cooldown_timer = 0.0
-		if !is_sliding and !is_hooking:
-			jump_count = 0
-			sprite.play("Running")
-		else:
-			pass
-	
-	# Handle jump.
-	if Input.is_action_just_pressed("Jump"):
-		if no_chao or jump_count < MAX_JUMPS:
-			#if sprite.animation != "Jumping":
-			if jump_count == 0:
-				sprite.play("Jumping")
-			else:
-				var whichJump = randi_range(0, 2)
-				match whichJump:
-					0:
-						sprite.play("DJump1")
-					1:
-						sprite.play("DJump2")
-					2:
-						sprite.play("DJump3")
-			velocity.y = JUMP_VELOCITY
-			jump_count += 1
-			no_chao = false # Desgruda do chão imediatamente ao pular
-	
-	if Input.is_action_just_released("Jump") and velocity.y < 0:
-		velocity.y *= JUMP_CUT_MULTIPLIER
-		
-	if Input.is_action_just_pressed("Dash") and dash_cooldown_timer <= 0 and !is_hooking and !is_sliding:
-		start_dash()
-	
-	if Input.is_action_just_pressed("Slide") and !is_hooking and !is_dashing and no_chao and slide_cooldown_timer <= 0:
-		start_slide()
-	
-	speed_atual += aceleracao_por_segundo * delta
-	
-	if !is_dashing:
-		velocity.x = speed_atual
-	else:
-		velocity.x = speed_atual + DASH_SPEED
-
-	move_and_slide()
-	
-	# --- SISTEMA DE PONTUAÇÃO ESTILO ROBOT UNICORN ATTACK ---
-	# velocity.x * delta dá exatamente quantos pixels o player andou neste frame.
-	# Multiplicamos por 0.1 para equilibrar o valor e não deixar os números grandes demais rápido demais.
-	pontos_deste_frame = velocity.x * delta * 0.1
-	pontuacao += pontos_deste_frame
-
+		if sprite.animation != "Death":
+			sprite.play("Death")
 	# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
+	atualizar_ui_pontuacao()
 	if is_instance_valid(label_pontuacao):
-		label_pontuacao.text = "  SCORE\n    " + str(floor(pontuacao))
+		label_pontuacao.text = str(floor(pontuacao))
 
 
 func verificar_chao_com_raycast() -> void:
@@ -227,6 +248,22 @@ func verificar_chao_com_raycast() -> void:
 			return
 			
 	no_chao = false
+
+func atualizar_rotacao_sprite(delta: float) -> void:
+	var angulo_alvo: float = 0.0
+	
+	# Só inclina se estiver no chão, sem dar dash e sem usar o gancho
+	if no_chao and raycast.is_colliding() and !is_dashing and !is_hooking:
+		var normal_chao: Vector2 = raycast.get_collision_normal()
+		# A normal aponta "para cima" (perpendicular ao chão). 
+		# Somamos PI/2 (90 graus) para obter o ângulo paralelo à superfície.
+		angulo_alvo = normal_chao.angle() + PI / 2.0
+		
+		# Opcional: limita o ângulo máximo (ex: 45 graus) para evitar rotações bizarras em quinas
+		angulo_alvo = clamp(angulo_alvo, -PI / 4.0, PI / 4.0)
+	
+	# Interpola suavemente até o ângulo alvo (ou volta para 0.0 no ar)
+	sprite.rotation = lerp_angle(sprite.rotation, angulo_alvo, velocidade_rotacao_sprite * delta)
 
 
 func verificar_colisao_parede() -> void:
@@ -268,13 +305,14 @@ func atirar_corrente() -> void:
 		is_hooking = true
 
 func morrer() -> void:
+	morreu = true
 	sprite.play("Death")
 	# 1. Envia a pontuação para o script global
 	GameManager.atualizar_pontuacao(pontuacao)
 	
 	# 2. Desativa o processamento do Player para ele não se mover nem receber inputs
-	set_physics_process(false)
-	set_process(false)
+	#set_physics_process(false)
+	#set_process(false)
 	
 	# Opcional: Se quiseres esconder o boneco ou tocar uma animação de morte:
 	# sprite.play("Death") 
@@ -327,14 +365,41 @@ func getIsDashing() -> bool:
 	else:
 		return false
 
+func atualizar_ui_pontuacao() -> void:
+	if not is_instance_valid(label_pontuacao):
+		return
+	
+	# Atualiza o texto normalmente
+	label_pontuacao.text = str(int(floor(pontuacao)))
+	
+	# Arredonda a pontuação para baixo em blocos de 200 (ex: 0, 200, 400, 600...)
+	var pontos_em_degraus: float = floor(pontuacao / VALORUPDATESCORE) * VALORUPDATESCORE
+	
+	# Calcula o progresso usando os degraus de 200 pontos
+	var progresso: float = clamp(pontos_em_degraus / pontuacao_para_fonte_maxima, 0.0, 1.0)
+	var tamanho_atual: int = int(lerp(float(fonte_tamanho_inicial), float(fonte_tamanho_maximo), progresso))
+	
+	# Só atualiza a fonte na engine se o tamanho realmente mudou desde a última vez!
+	if tamanho_atual != ultimo_tamanho_fonte:
+		ultimo_tamanho_fonte = tamanho_atual
+		label_pontuacao.add_theme_font_size_override("font_size", tamanho_atual)
+
+
 func addPontosEnemyKilled() -> void:
 	comboInimigosKilled += 1
 	pontuacao += 100 * comboInimigosKilled
 	dash_cooldown_timer = 0.0     #reseta dash
 	dashTimer = DASH_DURATION
 
+func addPontosCoinCollected() -> void:
+	comboMoedasColetadas += 1
+	pontuacao += 1000 * comboMoedasColetadas
+
 func zeraCombo() -> void:
 	comboInimigosKilled = 0
+
+func zeraComboCoin() -> void:
+	comboMoedasColetadas = 0
 
 func getSpeedIncrease() -> float:
 	return speed_atual - 450
