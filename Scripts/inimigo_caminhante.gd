@@ -7,11 +7,17 @@ class_name Walker
 @onready var raycast_chao: RayCast2D = $RayCastChao     # RayCast central para colar no chão
 @onready var raycast_frente: RayCast2D = $RayCastFrente # RayCast posicionado mais à frente para ver o abismo
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 
 @export var offset_padding_pes: float = 5.0
 @export var velocidade_rotacao_sprite: float = 15.0
+@export var gravidade_morte: float = 1400.0
+@export var impulso_pulo_morte: float = -100.0 # Pulinho antes de despencar
 
 var direcao: float = 1.0 # 1 para a direita, -1 para a esquerda
+var vivo := true
+var velocidade_y: float = 0.0
+var velocidade_x: float = 0.0
 
 func _ready() -> void:
 	# Garante que os RayCasts detetam colisões logo no início
@@ -19,10 +25,15 @@ func _ready() -> void:
 	raycast_frente.enabled = true
 
 func _process(delta: float) -> void:
-	_atualizar_posicao_no_chao()
-	_atualizar_rotacao_sprite(delta)
-	_verificar_abismo()
-	_mover(delta)
+	if vivo:
+		_atualizar_posicao_no_chao()
+		_atualizar_rotacao_sprite(delta)
+		_verificar_abismo()
+		_mover(delta)
+	else:
+		velocidade_y += gravidade_morte * delta
+		position.y += velocidade_y * delta
+		position.x += velocidade_x * delta
 
 func _atualizar_rotacao_sprite(delta: float) -> void:
 	var angulo_alvo: float = 0.0
@@ -76,24 +87,39 @@ func _atualizar_posicao_no_chao() -> void:
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	if player and player.has_method("zeraCombo"):
+	if vivo and is_instance_valid(player):
 		player.zeraCombo()
 	queue_free()
 
 
+func _on_area_morrivel_body_entered(body: Node2D) -> void:
+	if !vivo:
+		return
+	
+	if body.has_method("getIsDashing") and body.getIsDashing():
+		if body.has_method("addPontosEnemyKilled"):
+			body.addPontosEnemyKilled()
+		morrer()
 
 func _on_area_matavel_body_entered(body: Node2D) -> void:
-		# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
-	if body.has_method("getIsDashing") and body.getIsDashing():
-		if body.has_method("addPontosEnemyKilled"):
-			body.addPontosEnemyKilled()
-		queue_free()
-	elif body.has_method("morrer"):
-		body.morrer()
+	if !vivo:
+		return
+	
+	if body.has_method("getIsDashing") and !body.getIsDashing():
+		if body.has_method("morrer"):
+			body.morrer()
 
-
-func _on_area_morrivel_body_entered(body: Node2D) -> void:
-	if body.has_method("getIsDashing") and body.getIsDashing():
-		if body.has_method("addPontosEnemyKilled"):
-			body.addPontosEnemyKilled()
-		queue_free()
+func morrer() -> void:
+	if !vivo:
+		return
+		
+	vivo = false
+	animationPlayer.play("die")
+	
+	# Dá o impulso para cima e um empurrãozinho para a direita (impacto do dash)
+	velocidade_y = impulso_pulo_morte
+	velocidade_x = 1400.0
+	
+	# Desativa as áreas de colisão para não interferir em mais nada
+	$area_morrivel.set_deferred("monitoring", false)
+	$area_matavel.set_deferred("monitoring", false)

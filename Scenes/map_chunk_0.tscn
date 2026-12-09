@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dbhdxqbes0p4f"]
 
 [ext_resource type="TileSet" uid="uid://crm6nn81ljcwj" path="res://new_tile_set.tres" id="1_7grco"]
+[ext_resource type="PackedScene" uid="uid://c5l1eur352s0o" path="res://Scenes/enemy_spawner.tscn" id="2_ip8oh"]
 
 [node name="map_chunk" type="Node2D" unique_id=193781715]
 
@@ -10,3 +11,6 @@ tile_set = ExtResource("1_7grco")
 
 [node name="PontoDeSaida" type="Marker2D" parent="." unique_id=1860013211]
 position = Vector2(1277, 0)
+
+[node name="Enemy_Spawner" parent="." unique_id=733692728 instance=ExtResource("2_ip8oh")]
+position = Vector2(900, 686)

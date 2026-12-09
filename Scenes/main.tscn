@@ -10,6 +10,18 @@
 [ext_resource type="PackedScene" uid="uid://16nkgg8b5ae6" path="res://Scenes/map_chunk_3.tscn" id="7_hptm8"]
 [ext_resource type="PackedScene" uid="uid://cfjr5iwmkdo37" path="res://Scenes/map_chunk_4.tscn" id="8_d1ilt"]
 [ext_resource type="PackedScene" uid="uid://0l0rrxamr8yt" path="res://Scenes/map_chunk_5.tscn" id="9_ynf5e"]
+[ext_resource type="Script" uid="uid://cflat4xcyivt6" path="res://Scripts/hook_cooldown_cursor.gd" id="11_d1ilt"]
+[ext_resource type="Texture2D" uid="uid://cxpu7xveg8gca" path="res://Spritesheets/Assets/crosshair.png" id="12_6iyac"]
+
+[sub_resource type="Gradient" id="Gradient_6iyac"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.52597404, 0.6038961, 0.6948052)
+colors = PackedColorArray(1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0cr4r"]
+gradient = SubResource("Gradient_6iyac")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="main" type="Node" unique_id=1520624880]
 
@@ -43,3 +55,28 @@ offset_right = 1920.0
 offset_bottom = 120.0
 text = "00000"
 horizontal_alignment = 1
+
+[node name="HookCooldownCursor" type="TextureProgressBar" parent="CanvasLayer" unique_id=1064698499]
+offset_right = 40.0
+offset_bottom = 40.0
+pivot_offset = Vector2(32, 32)
+mouse_filter = 2
+fill_mode = 4
+texture_progress = SubResource("GradientTexture2D_0cr4r")
+script = ExtResource("11_d1ilt")
+
+[node name="Crosshair" type="TextureRect" parent="CanvasLayer/HookCooldownCursor" unique_id=1829875189]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_6iyac")

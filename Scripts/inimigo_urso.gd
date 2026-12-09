@@ -4,47 +4,71 @@ class_name Bear
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var sprite := $Sprite2D
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
+@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 
 @export var offset_padding_pes: float = 5.0
+@export var gravidade_morte: float = 1500.0
+@export var impulso_pulo_morte: float = -100.0 # Pulinho antes de despencar
 
-@onready var setChao = false
+var setChao := false
+var vivo := true
+var velocidade_y: float = 0.0
+var velocidade_x: float = 0.0
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# Força o raycast a checar a colisão imediatamente no spawn
 	pass
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if !setChao:
-		setChao = true
-		raycast.force_raycast_update()
-		if raycast.is_colliding():
-			var ponto_colisao_y = raycast.get_collision_point().y
-			var metade_altura = 0.0
-			metade_altura = (sprite.texture.get_height() * sprite.scale.y) / 2.0
-			# Cola a posição Y do urso exatamente onde o raycast bateu (menos o offset se houver)
-			global_position.y = ponto_colisao_y - metade_altura + offset_padding_pes
+func _process(delta: float) -> void:
+	if vivo:
+		if !setChao:
+			setChao = true
+			raycast.force_raycast_update()
+			if raycast.is_colliding():
+				var ponto_colisao_y = raycast.get_collision_point().y
+				var metade_altura = (sprite.texture.get_height() * sprite.scale.y) / 2.0
+				global_position.y = ponto_colisao_y - metade_altura + offset_padding_pes
+	else:
+		# Física manual de queda após morrer
+		velocidade_y += gravidade_morte * delta
+		position.y += velocidade_y * delta
+		position.x += velocidade_x * delta
+		
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	player.zeraCombo()
+	# Só zera o combo se o jogador deixou o urso passar VIVO!
+	if vivo and is_instance_valid(player):
+		player.zeraCombo()
 	queue_free()
 
-
 func _on_area_morrivel_body_entered(body: Node2D) -> void:
+	if !vivo:
+		return
+	
 	if body.has_method("getIsDashing") and body.getIsDashing():
 		if body.has_method("addPontosEnemyKilled"):
 			body.addPontosEnemyKilled()
-		queue_free()
-
+		morrer()
 
 func _on_area_matavel_body_entered(body: Node2D) -> void:
-		# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
-	if body.has_method("getIsDashing") and body.getIsDashing():
-		if body.has_method("addPontosEnemyKilled"):
-			body.addPontosEnemyKilled()
-		queue_free()
-	elif body.has_method("morrer"):
-		body.morrer()
+	if !vivo:
+		return
+	
+	if body.has_method("getIsDashing") and !body.getIsDashing():
+		if body.has_method("morrer"):
+			body.morrer()
+
+func morrer() -> void:
+	if !vivo:
+		return
+		
+	vivo = false
+	animationPlayer.play("die")
+	
+	# Dá o impulso para cima e um empurrãozinho para a direita (impacto do dash)
+	velocidade_y = impulso_pulo_morte
+	velocidade_x = 100.0
+	
+	# Desativa as áreas de colisão para não interferir em mais nada
+	$area_morrivel.set_deferred("monitoring", false)
+	$area_matavel.set_deferred("monitoring", false)

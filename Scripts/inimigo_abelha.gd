@@ -1,7 +1,18 @@
 extends Node2D
 class_name Bee
 
+@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
+@export var gravidade_morte: float = 1500.0
+@export var impulso_pulo_morte: float = -100.0 # Impulso base ao acertar no meio
+@export var multiplicador_impacto_y: float = 8.0 # Força extra baseada na diferença de altura
+@export var impulso_max_cima: float = -650.0 # Limite máximo para cima (valor negativo)
+@export var impulso_max_baixo: float = 500.0 # Limite máximo para baixo (valor positivo)
+
+
+var vivo := true
+var velocidade_y: float = 0.0
+var velocidade_x: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -9,27 +20,52 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _process(delta: float) -> void:
+	if !vivo:
+		velocidade_y += gravidade_morte * delta
+		position.y += velocidade_y * delta
+		position.x += velocidade_x * delta
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	player.zeraCombo()
+	if vivo and is_instance_valid(player):
+		player.zeraCombo()
 	queue_free()
 
 
-func _on_area_matavel_body_entered(body: Node2D) -> void:
-	# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
-	if body.has_method("getIsDashing") and body.getIsDashing():
-		if body.has_method("addPontosEnemyKilled"):
-			body.addPontosEnemyKilled()
-		queue_free()
-	elif body.has_method("morrer"):
-		body.morrer()
-
-
 func _on_area_morrivel_body_entered(body: Node2D) -> void:
+	if !vivo:
+		return
+	
 	if body.has_method("getIsDashing") and body.getIsDashing():
 		if body.has_method("addPontosEnemyKilled"):
 			body.addPontosEnemyKilled()
-		queue_free()
+		morrer()
+
+func _on_area_matavel_body_entered(body: Node2D) -> void:
+	if !vivo:
+		return
+	
+	if body.has_method("getIsDashing") and !body.getIsDashing():
+		if body.has_method("morrer"):
+			body.morrer()
+
+func morrer(player_y: float = global_position.y) -> void:
+	if !vivo:
+		return
+		
+	vivo = false
+	animationPlayer.play("die")
+	
+	# Calcula a diferença de altura:
+	# - Player abaixo da Fox (player_y > global_position.y) -> diferenca_y negativa -> joga PRA CIMA
+	# - Player acima da Fox (player_y < global_position.y) -> diferenca_y positiva -> joga PRA BAIXO
+	var diferenca_y: float = global_position.y - player_y
+	var impulso_final: float = impulso_pulo_morte + (diferenca_y * multiplicador_impacto_y)
+	
+	velocidade_y = clamp(impulso_final, impulso_max_cima, impulso_max_baixo)
+	velocidade_x = 2000.0
+	
+	# Desativa as áreas de colisão para não interferir em mais nada
+	$area_morrivel.set_deferred("monitoring", false)
+	$area_matavel.set_deferred("monitoring", false)

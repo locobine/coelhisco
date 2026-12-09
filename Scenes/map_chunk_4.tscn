@@ -17,5 +17,5 @@ position = Vector2(802, 478)
 enemy_type = 3
 
 [node name="Enemy_Spawner2" parent="." unique_id=1759943340 instance=ExtResource("2_bta4y")]
-position = Vector2(1071, 786)
+position = Vector2(1102, 806)
 enemy_type = 4

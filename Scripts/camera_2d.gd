@@ -22,7 +22,7 @@ func _ready() -> void:
 # Usamos _physics_process para sincronizar perfeitamente com o movimento do CharacterBody2D
 # e evitar aquele efeito de "tremida" (jitter) no personagem
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(target):
+	if not is_instance_valid(target) or target.morreu:
 		return
 	
 	# Eixo X: Cravado instantaneamente no personagem

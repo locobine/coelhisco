@@ -114,18 +114,22 @@ func _physics_process(delta: float) -> void:
 		# Verifica colisão com paredes (Morte)
 		verificar_colisao_parede()
 		
-		if chain.hooked:         
-			# `to_local($Chain.tip).normalized()` is the direction that the chain is pulling
-			chain_velocity = to_local(chain.tip).normalized() * CHAIN_PULL
-			if chain_velocity.y > 0:
-				# Pulling down isn't as strong
-				chain_velocity.y *= 0.55
+		if chain.hooked:
+			# Verifica se o gancho esticou além do limite máximo OU se o jogador já passou para a frente do ponto de ancoragem
+			var passou_do_limite: bool = chain.current_length > CHAIN_MAX_LENGTH
+			var passou_do_ponto_x: bool = chain.global_position.x > chain.tip.x + 100.0 # Margem de 50px após passar do ponto
+			
+			if passou_do_limite or passou_do_ponto_x:
+				soltar_corrente()
+				chain_velocity = Vector2.ZERO
 			else:
-				# Pulling up is stronger
-				chain_velocity.y *= 1.65
+				chain_velocity = to_local(chain.tip).normalized() * CHAIN_PULL
+				if chain_velocity.y > 0:
+					chain_velocity.y *= 0.55
+				else:
+					chain_velocity.y *= 1.65
 		else:
-			# Not hooked -> no chain velocity
-			chain_velocity = Vector2(0,0)
+			chain_velocity = Vector2.ZERO
 			if is_hooking and chain.current_length > CHAIN_MAX_LENGTH:
 				soltar_corrente()
 		velocity += chain_velocity
@@ -219,6 +223,9 @@ func _physics_process(delta: float) -> void:
 		pontos_deste_frame = velocity.x * delta * 0.1
 		pontuacao += pontos_deste_frame
 	else:
+		velocity.x = 0.0
+		velocity.y = 400.0
+		move_and_slide()
 		if sprite.animation != "Death":
 			sprite.play("Death")
 	# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
@@ -299,7 +306,7 @@ func atirar_corrente() -> void:
 	else:
 		sprite.play("Hooked")
 	
-	var target_dir = mouse_pos - global_position
+	var target_dir = mouse_pos - chain.global_position
 	chain.shoot(target_dir)
 	if !is_hooking:
 		is_hooking = true
@@ -316,7 +323,7 @@ func morrer() -> void:
 	
 	# Opcional: Se quiseres esconder o boneco ou tocar uma animação de morte:
 	# sprite.play("Death") 
-	# $CollisionShape2D.queue_free() # Desativa colisões para ele não bater em nada enquanto cai
+	$CollisionShape2D.queue_free() # Desativa colisões para ele não bater em nada enquanto cai
 	
 	GameManager.trocar_pra_gameover()
 
