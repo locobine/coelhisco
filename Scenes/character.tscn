@@ -228,6 +228,6 @@ target_position = Vector2(0, 55)
 collision_mask = 2
 
 [node name="RayCastTeto" type="RayCast2D" parent="." unique_id=1076559466]
-position = Vector2(0, 40)
+position = Vector2(27, 40)
 target_position = Vector2(0, -70)
 collision_mask = 2

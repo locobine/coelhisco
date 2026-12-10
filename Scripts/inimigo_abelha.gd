@@ -25,12 +25,31 @@ func _process(delta: float) -> void:
 		velocidade_y += gravidade_morte * delta
 		position.y += velocidade_y * delta
 		position.x += velocidade_x * delta
+	# Limpeza de segurança caso o player passe voando muito alto por cima do inimigo
+	var camera := get_viewport().get_camera_2d()
+	if camera and global_position.x < camera.get_screen_center_position().x - 2000.0:
+		if is_instance_valid(player):
+			player.zeraCombo()
+		queue_free()
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	if vivo and is_instance_valid(player):
+	# Se já morreu e saiu da tela por qualquer lado (direita, cima ou baixo), pode apagar direto
+	if not vivo:
+		queue_free()
+		return
+		
+	var camera := get_viewport().get_camera_2d()
+	if camera:
+		# Só apaga o inimigo vivo se ele saiu pela esquerda (ficou para trás do centro da câmera)
+		if global_position.x > camera.get_screen_center_position().x:
+			return
+			
+	if is_instance_valid(player):
 		player.zeraCombo()
+		
 	queue_free()
+
 
 
 func _on_area_morrivel_body_entered(body: Node2D) -> void:

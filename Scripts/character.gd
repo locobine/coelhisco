@@ -16,8 +16,8 @@ var dash_cooldown_timer = 0.0  # Cronômetro que vai diminuindo até chegar a 0
 const HOOK_COOLDOWN_MAX = 0.5
 var hook_cooldown_timer = 0.0
 
-const SLIDE_DURATION = 0.5
-const SLIDE_COOLDOWN_MAX = 0.5
+const SLIDE_DURATION = 0.4
+const SLIDE_COOLDOWN_MAX = 0.1
 var slide_cooldown_timer = 0.0
 
 @export var aceleracao_por_segundo: float = 10.0
@@ -115,19 +115,32 @@ func _physics_process(delta: float) -> void:
 		verificar_colisao_parede()
 		
 		if chain.hooked:
+			if sprite.animation != "Hooked":
+				sprite.play("Hooked")
 			# Verifica se o gancho esticou além do limite máximo OU se o jogador já passou para a frente do ponto de ancoragem
 			var passou_do_limite: bool = chain.current_length > CHAIN_MAX_LENGTH
-			var passou_do_ponto_x: bool = chain.global_position.x > chain.tip.x + 100.0 # Margem de 50px após passar do ponto
+			var passou_do_ponto_x: bool = chain.global_position.x > chain.tip.x + 250.0 # Margem de 250px após passar do ponto
 			
 			if passou_do_limite or passou_do_ponto_x:
 				soltar_corrente()
 				chain_velocity = Vector2.ZERO
 			else:
 				chain_velocity = to_local(chain.tip).normalized() * CHAIN_PULL
+				
 				if chain_velocity.y > 0:
-					chain_velocity.y *= 0.55
+					chain_velocity.y *= 0.95
 				else:
-					chain_velocity.y *= 1.65
+					# Se o jogador está caindo (velocity.y > 0), a corda absorve a queda e puxa com mais força
+					if velocity.y > 0:
+						# Reduz a velocidade de queda atual para a corda "segurar" o peso (como tensão de pêndulo)
+						velocity.y = lerp(velocity.y, 0.0, 4.5 * delta)
+						
+						# Aumenta o puxão para cima proporcionalmente ao quão rápido ele estava caindo
+						var bonus_resgate: float = clamp(velocity.y / 300.0, 1.0, 1.8)
+						chain_velocity.y *= 1.05 * bonus_resgate
+					else:
+						# Se já está subindo/plano, mantém a curva suave original que você já gostou
+						chain_velocity.y *= 1.05
 		else:
 			chain_velocity = Vector2.ZERO
 			if is_hooking and chain.current_length > CHAIN_MAX_LENGTH:
@@ -274,16 +287,25 @@ func atualizar_rotacao_sprite(delta: float) -> void:
 
 
 func verificar_colisao_parede() -> void:
-	# Como usamos o move_and_slide(), se o player bater de frente numa parede, 
-	# a Godot vai gerar colisões cinemáticas.
 	for i in range(get_slide_collision_count()):
 		var colisao = get_slide_collision(i)
 		var normal = colisao.get_normal()
 		
-		# Se a normal apontar para a esquerda (Vector2.LEFT), significa que batemos de frente numa parede vindo da esquerda
-		# Se a normal tiver um X negativo significativo, é uma parede vertical à nossa frente.
+		# Parede frontal reta
 		if normal.x < -0.7:
 			morrer()
+			return
+	
+	# Só verifica se entalou depois que o personagem já embalou além da velocidade inicial (450.0)
+	if speed_atual > 455.0 and get_real_velocity().x < speed_atual * 0.25 and !is_hooking:
+		morrer()
+
+			
+		# 2. Esmagamento no chão (quando entra em pé num túnel onde deveria usar o Slide)
+		#if no_chao and normal.y > 0.3 and normal.x < -0.1:
+			#morrer()
+			#return
+
 
 func soltar_corrente() -> void:
 	sprite.play("Hooked_Arm")
