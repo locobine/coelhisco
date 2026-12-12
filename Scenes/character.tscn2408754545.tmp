@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://c06rl536lvw0s"]
+
+[ext_resource type="Script" uid="uid://c1iookngvxeh4" path="res://Scripts/character.gd" id="1_ejsiy"]
+[ext_resource type="Texture2D" uid="uid://bfviewmw01dv8" path="res://Spritesheets/Coelho/Coelhisco - fall 1.png" id="2_s7tkn"]
+[ext_resource type="Texture2D" uid="uid://dlryvlkoxudb0" path="res://Spritesheets/Coelho/Coelhisco truque_1_DJump -f1.png" id="3_e3gmt"]
+[ext_resource type="Texture2D" uid="uid://dmt3v0ag612iq" path="res://Spritesheets/Coelho/Coelhisco - fall 2.png" id="3_nw3qc"]
+[ext_resource type="Texture2D" uid="uid://dur1aka0xe6tg" path="res://Spritesheets/Coelho/Coelhisco - jump 1.png" id="4_l1rcp"]
+[ext_resource type="Texture2D" uid="uid://84mxbs2iooyd" path="res://Spritesheets/Coelho/Coelhisco - fall 3.png" id="4_rtvxd"]
+[ext_resource type="Texture2D" uid="uid://devutuebeaill" path="res://Spritesheets/Coelho/Coelhisco - truque 1 DoubleJump.png" id="5_1g2gg"]
+[ext_resource type="Texture2D" uid="uid://cch05y3b37a4e" path="res://Spritesheets/Coelho/Coelhisco truque_2_DJump - f1.png" id="5_1xufk"]
+[ext_resource type="Texture2D" uid="uid://c7xa636d85e5x" path="res://Spritesheets/Coelho/Coelhisco - jump 2.png" id="5_le1tg"]
+[ext_resource type="Texture2D" uid="uid://b03lkve1vpjxd" path="res://Spritesheets/Coelho/Coelhisco - jump 3.png" id="6_2daya"]
+[ext_resource type="Texture2D" uid="uid://cxkkfqu2ectxm" path="res://Spritesheets/Coelho/Coelhisco - truque 2 DoubleJump.png" id="6_4kq8q"]
+[ext_resource type="Texture2D" uid="uid://cg2368ct6sqf8" path="res://Spritesheets/Coelho/Coelhisco truque_3_DJump -f1.png" id="7_dq5a7"]
+[ext_resource type="Texture2D" uid="uid://cdm37eba2u2ro" path="res://Spritesheets/Coelho/Coelhisco - run 1.png" id="7_mvyft"]
+[ext_resource type="Texture2D" uid="uid://ejp7wv3nksre" path="res://Spritesheets/Coelho/Coelhisco - truque 3 DoubleJump.png" id="7_px0br"]
+[ext_resource type="Texture2D" uid="uid://btq24ditx6mh7" path="res://Spritesheets/Coelho/Coelhisco - voadora 1.png" id="8_0wngn"]
+[ext_resource type="Texture2D" uid="uid://oaaqv38ck0g4" path="res://Spritesheets/Coelho/Coelhisco - run 2.png" id="8_dm6ib"]
+[ext_resource type="Texture2D" uid="uid://csaxee52k62u2" path="res://Spritesheets/Coelho/Coelhisco - voadora 2.png" id="9_8iu2w"]
+[ext_resource type="Texture2D" uid="uid://kfungyq4k25f" path="res://Spritesheets/Coelho/Coelhisco - death 1.png" id="9_px0br"]
+[ext_resource type="Texture2D" uid="uid://cjslag77usdmi" path="res://Spritesheets/Coelho/Coelhisco - run 3.png" id="9_q5mnj"]
+[ext_resource type="Texture2D" uid="uid://vovsxvw48rt8" path="res://Spritesheets/Coelho/Coelhisco - death 2.png" id="10_0wngn"]
+[ext_resource type="PackedScene" uid="uid://d3xy5s1kdmy3b" path="res://Scenes/Chain.tscn" id="10_kq7hj"]
+[ext_resource type="Texture2D" uid="uid://bvr443n1w456c" path="res://Spritesheets/Coelho/Coelhisco - voadora 3.png" id="10_vl1po"]
+[ext_resource type="Texture2D" uid="uid://iyc1nso2ent2" path="res://Spritesheets/Coelho/Coelhisco - graple.png" id="11_bagv5"]
+[ext_resource type="Texture2D" uid="uid://bnx62tlta314e" path="res://Spritesheets/Coelho/Coelhisco - graple sem braco.png" id="12_25xpv"]
+[ext_resource type="Texture2D" uid="uid://obcydm54d6ug" path="res://Spritesheets/Coelho/Coelhisco - idle.png" id="16_lu0ta"]
+[ext_resource type="Texture2D" uid="uid://4iwjvjgfhnsw" path="res://Spritesheets/Coelho/defeat1.png" id="17_ivxna"]
+[ext_resource type="Texture2D" uid="uid://cijikc8asfgdl" path="res://Spritesheets/Coelho/defeat2.png" id="18_l51qt"]
+[ext_resource type="Texture2D" uid="uid://c162n4jqbgm1e" path="res://Spritesheets/Coelho/defeat3.png" id="19_e3gmt"]
+[ext_resource type="Texture2D" uid="uid://bec143lhrjrie" path="res://Spritesheets/Coelho/defeat4.png" id="20_1xufk"]
+[ext_resource type="Texture2D" uid="uid://11iydswuh6po" path="res://Spritesheets/Coelho/defeat5.png" id="21_dq5a7"]
+[ext_resource type="Texture2D" uid="uid://eehdhygdgrv8" path="res://Spritesheets/Coelho/Coelhisco hook1_sem_braco.png" id="22_8iu2w"]
+[ext_resource type="Texture2D" uid="uid://gcxxjnxd82xl" path="res://Spritesheets/Coelho/Coelhisco hook2_sem_braco.png" id="23_vl1po"]
+[ext_resource type="Texture2D" uid="uid://crrucsc52f6qx" path="res://Spritesheets/Coelho/Coelhisco hook3_sem_braco.png" id="24_bagv5"]
+[ext_resource type="Texture2D" uid="uid://ccffw6gk1k6u6" path="res://Spritesheets/Coelho/Coelhisco - slide 1.png" id="25_25xpv"]
+[ext_resource type="Texture2D" uid="uid://cb1d4d204rad4" path="res://Spritesheets/Coelho/Coelhisco - slide 2.png" id="26_lu0ta"]
+[ext_resource type="Script" uid="uid://n7ib05p4tc7x" path="res://Scripts/pensamento_dash.gd" id="36_oslv8"]
+[ext_resource type="Texture2D" uid="uid://ukfvhv2y1oko" path="res://Spritesheets/Assets/nuvem baixo primeira.png" id="37_t521p"]
+[ext_resource type="Texture2D" uid="uid://dfjxf353ite8q" path="res://Spritesheets/Assets/nuvem meio.png" id="38_k1duu"]
+[ext_resource type="Texture2D" uid="uid://dck8ddsb41iip" path="res://Spritesheets/Assets/nuvem de cooldown.png" id="39_755ar"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_23o0p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_e3gmt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1g2gg")
+}],
+"loop": 0,
+"name": &"DJump1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_1xufk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4kq8q")
+}],
+"loop": 0,
+"name": &"DJump2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_dq5a7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_px0br")
+}],
+"loop": 0,
+"name": &"DJump3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_0wngn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8iu2w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_vl1po")
+}],
+"loop": 0,
+"name": &"Dashing",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_px0br")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0wngn")
+}],
+"loop": 1,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s7tkn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nw3qc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rtvxd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nw3qc")
+}],
+"loop": 1,
+"name": &"Falling",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_25xpv")
+}],
+"loop": 1,
+"name": &"Hooked",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_bagv5")
+}],
+"loop": 1,
+"name": &"Hooked_Arm",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_lu0ta")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_ivxna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_l51qt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_e3gmt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_1xufk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_dq5a7")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_l1rcp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_le1tg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2daya")
+}],
+"loop": 0,
+"name": &"Jumping",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_mvyft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dm6ib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_q5mnj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dm6ib")
+}],
+"loop": 1,
+"name": &"Running",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_8iu2w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_vl1po")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_bagv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_vl1po")
+}],
+"loop": 1,
+"name": &"Shooting",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_25xpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_lu0ta")
+}],
+"loop": 1,
+"name": &"Sliding",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1g2gg"]
+radius = 16.0
+height = 61.0
+
+[node name="Character" type="CharacterBody2D" unique_id=1980964755 groups=["Player"]]
+collision_mask = 2
+script = ExtResource("1_ejsiy")
+
+[node name="Chain" parent="." unique_id=1466876100 instance=ExtResource("10_kq7hj")]
+position = Vector2(0, 22)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1710414656]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_23o0p")
+animation = &"Running"
+autoplay = "Running"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416090841]
+position = Vector2(12, 4)
+shape = SubResource("CapsuleShape2D_1g2gg")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1834373066]
+position = Vector2(0, 39)
+target_position = Vector2(0, 55)
+collision_mask = 2
+
+[node name="RayCastTeto" type="RayCast2D" parent="." unique_id=1076559466]
+position = Vector2(27, 40)
+target_position = Vector2(0, -70)
+collision_mask = 2
+
+[node name="PensamentoDash" type="Node2D" parent="." unique_id=1533090538]
+script = ExtResource("36_oslv8")
+
+[node name="NuvemPequena" type="Sprite2D" parent="PensamentoDash" unique_id=1267442203]
+position = Vector2(-22, -20)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("37_t521p")
+
+[node name="NuvemMedia" type="Sprite2D" parent="PensamentoDash" unique_id=1882320598]
+position = Vector2(-45, -27)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("38_k1duu")
+
+[node name="NuvemGrande" type="Sprite2D" parent="PensamentoDash" unique_id=2141449275]
+position = Vector2(-101, -37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("39_755ar")

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://coklnnxqkoxhb"]
 
-[ext_resource type="Texture2D" uid="uid://cnoipq1dj24o0" path="res://Spritesheets/Resources/BackGround_Papel_Mesa.png" id="1_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://7q6xrt4m1v4r" path="res://Spritesheets/Assets/BackGround_Papel.png" id="1_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://c06rl536lvw0s" path="res://Scenes/character.tscn" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://dp46ale41l0ar" path="res://Spritesheets/Assets/BackGround_Mesa.png" id="2_jkdf5"]
 [ext_resource type="PackedScene" uid="uid://dbhdxqbes0p4f" path="res://Scenes/map_chunk_0.tscn" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://d5lk4lmwvip8" path="res://Scripts/map_manager.gd" id="3_21xkr"]
 [ext_resource type="Script" uid="uid://cam7bjlywevee" path="res://Scripts/camera_2d.gd" id="3_hptm8"]
@@ -12,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://0l0rrxamr8yt" path="res://Scenes/map_chunk_5.tscn" id="9_ynf5e"]
 [ext_resource type="Script" uid="uid://cflat4xcyivt6" path="res://Scripts/hook_cooldown_cursor.gd" id="11_d1ilt"]
 [ext_resource type="Texture2D" uid="uid://cxpu7xveg8gca" path="res://Spritesheets/Assets/crosshair.png" id="12_6iyac"]
+[ext_resource type="Texture2D" uid="uid://gmsaaggebcbd" path="res://Spritesheets/Resources/cabeça coelhisco mini.png" id="12_jkdf5"]
+[ext_resource type="Script" uid="uid://dw2xi21jaid5p" path="res://Scripts/canvas_layer_gameplay.gd" id="12_wsu2k"]
 
 [sub_resource type="Gradient" id="Gradient_6iyac"]
 interpolation_mode = 1
@@ -29,10 +32,15 @@ fill_from = Vector2(0.5, 0.5)
 repeat_size = Vector2(3510, 0)
 repeat_times = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=143902216]
-texture = ExtResource("1_jjvhh")
+[node name="FundoPapel" type="Sprite2D" parent="Parallax2D" unique_id=143902216]
+texture = ExtResource("1_fdnlq")
 centered = false
 offset = Vector2(0, -315)
+
+[node name="FundoMesa" type="Sprite2D" parent="Parallax2D" unique_id=1219816180]
+texture = ExtResource("2_jkdf5")
+centered = false
+offset = Vector2(0, -630)
 
 [node name="Character" parent="." unique_id=1980964755 instance=ExtResource("2_bo1nx")]
 z_index = 1
@@ -49,12 +57,30 @@ bloco_inicial = ExtResource("3_6bp64")
 templates_modulos = Array[PackedScene]([ExtResource("5_344ge"), ExtResource("6_ynf5e"), ExtResource("7_hptm8"), ExtResource("8_d1ilt"), ExtResource("9_ynf5e")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2059065256]
+script = ExtResource("12_wsu2k")
 
 [node name="LabelPontuacao" type="Label" parent="CanvasLayer" unique_id=804603553]
 offset_right = 1920.0
 offset_bottom = 120.0
 text = "00000"
 horizontal_alignment = 1
+
+[node name="BarraVidas" type="HBoxContainer" parent="CanvasLayer" unique_id=1253374025]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = -15
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/BarraVidas" unique_id=624077482]
+layout_mode = 2
+texture = ExtResource("12_jkdf5")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/BarraVidas" unique_id=1556499993]
+layout_mode = 2
+texture = ExtResource("12_jkdf5")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/BarraVidas" unique_id=1651599491]
+layout_mode = 2
+texture = ExtResource("12_jkdf5")
 
 [node name="HookCooldownCursor" type="TextureProgressBar" parent="CanvasLayer" unique_id=1064698499]
 offset_right = 40.0

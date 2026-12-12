@@ -39,9 +39,9 @@ script = ExtResource("1_qpupn")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2143027792]
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1537020237]
-position = Vector2(1681.0001, 910)
 scale = Vector2(3, 3)
 texture = ExtResource("2_2oltb")
+offset = Vector2(300, 200)
 
 [node name="Message" type="Label" parent="CanvasLayer" unique_id=1046762055]
 offset_left = 806.0

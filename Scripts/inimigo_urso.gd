@@ -79,14 +79,14 @@ func _on_area_matavel_body_entered(body: Node2D) -> void:
 
 func morrer() -> void:
 	if !vivo:
-		return
+		return	
 		
 	vivo = false
 	animationPlayer.play("die")
 	
 	# Dá o impulso para cima e um empurrãozinho para a direita (impacto do dash)
 	velocidade_y = impulso_pulo_morte
-	velocidade_x = 100.0
+	velocidade_x = 100.0 + randf_range(-50.0, 100.0)
 	
 	# Desativa as áreas de colisão para não interferir em mais nada
 	$area_morrivel.set_deferred("monitoring", false)

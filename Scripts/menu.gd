@@ -7,6 +7,10 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("Enter"):
-		get_tree().change_scene_to_file("res://Scenes/main.tscn")
+func _input(event: InputEvent) -> void:
+	var apertou_tecla = event is InputEventKey and event.pressed and not event.is_echo()
+	var apertou_mouse = event is InputEventMouseButton and event.pressed
+	var apertou_controle = event is InputEventJoypadButton and event.pressed
+
+	if apertou_tecla or apertou_mouse or apertou_controle:
+		GameManager.trocar_pra_gameplay()

@@ -35,7 +35,7 @@ radius = 53.935146
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0cr4r"]
 radius = 9.119495
-height = 115.99999
+height = 117.99999
 
 [sub_resource type="Animation" id="Animation_yu0ly"]
 length = 0.001

@@ -137,7 +137,7 @@ func morrer() -> void:
 	
 	# Dá o impulso para cima e um empurrãozinho para a direita (impacto do dash)
 	velocidade_y = impulso_pulo_morte
-	velocidade_x = 1400.0
+	velocidade_x = 1400.0 + randf_range(-200.0, 200.0)
 	
 	# Desativa as áreas de colisão para não interferir em mais nada
 	$area_morrivel.set_deferred("monitoring", false)

@@ -100,6 +100,8 @@ func _physics_process(delta: float) -> void:
 			morrer()
 		if dash_cooldown_timer > 0:
 			dash_cooldown_timer -= delta
+		else:
+			$PensamentoDash.finalizar_cooldown_visual()
 		if slide_cooldown_timer > 0:
 			slide_cooldown_timer -= delta
 		if hook_cooldown_timer > 0:
@@ -198,7 +200,17 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("Jump"):
 			if no_chao or jump_count < MAX_JUMPS:
 				#if sprite.animation != "Jumping":
-				sprite.play("Jumping")
+				if jump_count == 0:
+					sprite.play("Jumping")
+				else:
+					var whichJump = randi_range(0, 2)
+					match whichJump:
+						0:
+							sprite.play("DJump1")
+						1:
+							sprite.play("DJump2")
+						2:
+							sprite.play("DJump3")
 				velocity.y = JUMP_VELOCITY
 				jump_count += 1
 				no_chao = false # Desgruda do chão imediatamente ao pular
@@ -347,7 +359,7 @@ func morrer() -> void:
 	# sprite.play("Death") 
 	$CollisionShape2D.queue_free() # Desativa colisões para ele não bater em nada enquanto cai
 	
-	GameManager.trocar_pra_gameover()
+	GameManager.jogador_faleceu()
 
 
 func start_dash():
@@ -357,6 +369,7 @@ func start_dash():
 	velocity.y = 0.0
 	no_chao = false
 	dash_cooldown_timer = DASH_COOLDOWN_MAX
+	$PensamentoDash.iniciar_cooldown_visual()
 	#if jump_count > 0:
 		#jump_count -= 1
 

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b62lclm3dr0xo"]
+
+[ext_resource type="Script" uid="uid://cto4bfyg5mp1x" path="res://Scripts/menu_intermed.gd" id="1_878bs"]
+[ext_resource type="Texture2D" uid="uid://7q6xrt4m1v4r" path="res://Spritesheets/Assets/BackGround_Papel.png" id="1_j4g3j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0cr4r"]
+font_size = 128
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_arp66"]
+font_size = 128
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gdukd"]
+font_size = 128
+font_color = Color(0, 0, 0, 1)
+
+[node name="menuIntermed" type="Control" unique_id=970358197]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_878bs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=342320347]
+scale = Vector2(3, 3)
+texture = ExtResource("1_j4g3j")
+offset = Vector2(300, 180)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1692686455]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.19375
+anchor_top = 0.10555556
+anchor_right = 0.8246458
+anchor_bottom = 0.88144445
+offset_right = -0.3199463
+offset_bottom = 0.039978027
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=2118210836]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1402653491]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=215814383]
+layout_mode = 2
+text = "Score 1"
+label_settings = SubResource("LabelSettings_0cr4r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1696958115]
+layout_mode = 2
+text = "Score 2"
+label_settings = SubResource("LabelSettings_arp66")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=600061028]
+layout_mode = 2
+text = "Score 3"
+label_settings = SubResource("LabelSettings_gdukd")
+horizontal_alignment = 1
+vertical_alignment = 1

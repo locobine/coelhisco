@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://c1iookngvxeh4" path="res://Scripts/character.gd" id="1_ejsiy"]
 [ext_resource type="Texture2D" uid="uid://bfviewmw01dv8" path="res://Spritesheets/Coelho/Coelhisco - fall 1.png" id="2_s7tkn"]
+[ext_resource type="Texture2D" uid="uid://dlryvlkoxudb0" path="res://Spritesheets/Coelho/Coelhisco truque_1_DJump -f1.png" id="3_e3gmt"]
 [ext_resource type="Texture2D" uid="uid://dmt3v0ag612iq" path="res://Spritesheets/Coelho/Coelhisco - fall 2.png" id="3_nw3qc"]
 [ext_resource type="Texture2D" uid="uid://dur1aka0xe6tg" path="res://Spritesheets/Coelho/Coelhisco - jump 1.png" id="4_l1rcp"]
 [ext_resource type="Texture2D" uid="uid://84mxbs2iooyd" path="res://Spritesheets/Coelho/Coelhisco - fall 3.png" id="4_rtvxd"]
 [ext_resource type="Texture2D" uid="uid://devutuebeaill" path="res://Spritesheets/Coelho/Coelhisco - truque 1 DoubleJump.png" id="5_1g2gg"]
+[ext_resource type="Texture2D" uid="uid://cch05y3b37a4e" path="res://Spritesheets/Coelho/Coelhisco truque_2_DJump - f1.png" id="5_1xufk"]
 [ext_resource type="Texture2D" uid="uid://c7xa636d85e5x" path="res://Spritesheets/Coelho/Coelhisco - jump 2.png" id="5_le1tg"]
 [ext_resource type="Texture2D" uid="uid://b03lkve1vpjxd" path="res://Spritesheets/Coelho/Coelhisco - jump 3.png" id="6_2daya"]
 [ext_resource type="Texture2D" uid="uid://cxkkfqu2ectxm" path="res://Spritesheets/Coelho/Coelhisco - truque 2 DoubleJump.png" id="6_4kq8q"]
+[ext_resource type="Texture2D" uid="uid://cg2368ct6sqf8" path="res://Spritesheets/Coelho/Coelhisco truque_3_DJump -f1.png" id="7_dq5a7"]
 [ext_resource type="Texture2D" uid="uid://cdm37eba2u2ro" path="res://Spritesheets/Coelho/Coelhisco - run 1.png" id="7_mvyft"]
 [ext_resource type="Texture2D" uid="uid://ejp7wv3nksre" path="res://Spritesheets/Coelho/Coelhisco - truque 3 DoubleJump.png" id="7_px0br"]
 [ext_resource type="Texture2D" uid="uid://btq24ditx6mh7" path="res://Spritesheets/Coelho/Coelhisco - voadora 1.png" id="8_0wngn"]
@@ -32,30 +35,43 @@
 [ext_resource type="Texture2D" uid="uid://crrucsc52f6qx" path="res://Spritesheets/Coelho/Coelhisco hook3_sem_braco.png" id="24_bagv5"]
 [ext_resource type="Texture2D" uid="uid://ccffw6gk1k6u6" path="res://Spritesheets/Coelho/Coelhisco - slide 1.png" id="25_25xpv"]
 [ext_resource type="Texture2D" uid="uid://cb1d4d204rad4" path="res://Spritesheets/Coelho/Coelhisco - slide 2.png" id="26_lu0ta"]
+[ext_resource type="Script" uid="uid://n7ib05p4tc7x" path="res://Scripts/pensamento_dash.gd" id="36_oslv8"]
+[ext_resource type="Texture2D" uid="uid://be8amdju1mc6f" path="res://Spritesheets/Assets/Pnuvem baixo primeira.png" id="37_oslv8"]
+[ext_resource type="Texture2D" uid="uid://e8fdr77b1cww" path="res://Spritesheets/Assets/Pnuvem meio.png" id="38_t521p"]
+[ext_resource type="Texture2D" uid="uid://mqomijvy5ghc" path="res://Spritesheets/Assets/Pnuvem de cooldown preenchido.png" id="39_oslv8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_23o0p"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_e3gmt")
+}, {
+"duration": 1.0,
 "texture": ExtResource("5_1g2gg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DJump1",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("5_1xufk")
+}, {
+"duration": 1.0,
 "texture": ExtResource("6_4kq8q")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DJump2",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("7_dq5a7")
+}, {
+"duration": 1.0,
 "texture": ExtResource("7_px0br")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DJump3",
 "speed": 5.0
 }, {
@@ -214,9 +230,8 @@ position = Vector2(0, 22)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1710414656]
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_23o0p")
-animation = &"Idle"
+animation = &"Running"
 autoplay = "Running"
-frame_progress = 0.2745926
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416090841]
 position = Vector2(12, 4)
@@ -231,3 +246,18 @@ collision_mask = 2
 position = Vector2(27, 40)
 target_position = Vector2(0, -70)
 collision_mask = 2
+
+[node name="PensamentoDash" type="Node2D" parent="." unique_id=1533090538]
+script = ExtResource("36_oslv8")
+
+[node name="NuvemPequena" type="Sprite2D" parent="PensamentoDash" unique_id=1267442203]
+position = Vector2(-7, -20)
+texture = ExtResource("37_oslv8")
+
+[node name="NuvemMedia" type="Sprite2D" parent="PensamentoDash" unique_id=1882320598]
+position = Vector2(-9, -24)
+texture = ExtResource("38_t521p")
+
+[node name="NuvemGrande" type="Sprite2D" parent="PensamentoDash" unique_id=2141449275]
+position = Vector2(-27, -32)
+texture = ExtResource("39_oslv8")

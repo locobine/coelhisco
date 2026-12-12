@@ -83,7 +83,7 @@ func morrer(player_y: float = global_position.y) -> void:
 	var impulso_final: float = impulso_pulo_morte + (diferenca_y * multiplicador_impacto_y)
 	
 	velocidade_y = clamp(impulso_final, impulso_max_cima, impulso_max_baixo)
-	velocidade_x = 2000.0
+	velocidade_x = 2000.0 + randf_range(-300.0, 300.0)
 	
 	# Desativa as áreas de colisão para não interferir em mais nada
 	$area_morrivel.set_deferred("monitoring", false)

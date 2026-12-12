@@ -5,11 +5,14 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	label_mensagem.text = "GAME OVER\n" + str(GameManager.pontuacao_da_run) + "\nENTER TO EXIT"
+	label_mensagem.text = "GAME OVER\n" + str(GameManager.soma_score_final()) + "\nENTER TO EXIT"
 	label_best.text = "BEST:\n" + str(GameManager.best_pontuacao)
 
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("Enter"):
-		GameManager.zerar_pontuacao()
-		get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+func _input(event: InputEvent) -> void:
+	var apertou_tecla = event is InputEventKey and event.pressed and not event.is_echo()
+	var apertou_mouse = event is InputEventMouseButton and event.pressed
+	var apertou_controle = event is InputEventJoypadButton and event.pressed
+
+	if apertou_tecla or apertou_mouse or apertou_controle:
+		GameManager.trocar_pra_menuIni()
