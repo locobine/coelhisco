@@ -34,6 +34,7 @@ project/assembly_name="Movimentation the Game"
 
 Player=""
 Chao=""
+HitboxDash=""
 
 [input]
 

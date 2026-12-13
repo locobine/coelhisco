@@ -252,6 +252,9 @@ color = Color(0.59717613, 0.59717613, 0.5971761, 1)
 alpha_curve = SubResource("CurveTexture_k1duu")
 turbulence_enabled = true
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cr4r"]
+size = Vector2(95, 90)
+
 [node name="Character" type="CharacterBody2D" unique_id=1980964755 groups=["Player"]]
 collision_mask = 2
 script = ExtResource("1_ejsiy")
@@ -262,7 +265,7 @@ position = Vector2(0, 22)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1710414656]
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_23o0p")
-animation = &"Running"
+animation = &"Dashing"
 autoplay = "Running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416090841]
@@ -305,3 +308,10 @@ amount = 16
 texture = ExtResource("40_t521p")
 lifetime = 0.5
 process_material = SubResource("ParticleProcessMaterial_0cr4r")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=813443921 groups=["HitboxDash"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=774796857]
+position = Vector2(37.5, 16)
+shape = SubResource("RectangleShape2D_0cr4r")
+debug_color = Color(0.9918681, 0, 0.26600295, 0.41960785)

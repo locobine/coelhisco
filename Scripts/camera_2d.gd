@@ -50,7 +50,6 @@ func _physics_process(delta: float) -> void:
 	# Zoom dinâmico baseado na speed do Character
 	if velocidade_inicial <= 0.0:
 		velocidade_inicial = target.speed_inicial
-	print(target.speed_atual)
 	var progresso: float = clamp((target.speed_atual - velocidade_inicial) / ganho_velocidade_maximo, 0.0, 1.0)
 	var zoom_alvo: Vector2 = zoom_inicial.lerp(zoom_final, progresso)
 	zoom = zoom.lerp(zoom_alvo, suavizacao_zoom * delta)

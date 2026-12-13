@@ -79,4 +79,4 @@ libraries/ = SubResource("AnimationLibrary_maknr")
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
 [connection signal="body_entered" from="area_matavel" to="." method="_on_area_matavel_body_entered"]
-[connection signal="body_entered" from="area_morrivel" to="." method="_on_area_morrivel_body_entered"]
+[connection signal="area_entered" from="area_morrivel" to="." method="_on_area_morrivel_area_entered"]
