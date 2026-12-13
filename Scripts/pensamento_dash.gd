@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		var alvo = posicao_base + deslocamento + Vector2(0, balanco_y)
 		
 		# Reduz um pouco a velocidade de cada nuvem seguinte (1.0, 0.88, 0.76) para criar efeito cascata
-		var fator_atraso = 1.0 - (i * 0.12)
+		var fator_atraso = 1.0 - (i * 0.1)
 		nuvem.global_position.x = lerp(nuvem.global_position.x, alvo.x, vel_x * fator_atraso)
 		nuvem.global_position.y = lerp(nuvem.global_position.y, alvo.y, vel_y * fator_atraso)
 

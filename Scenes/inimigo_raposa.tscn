@@ -34,7 +34,7 @@ animations = [{
 radius = 53.935146
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0cr4r"]
-radius = 9.119495
+radius = 8.490564
 height = 117.99999
 
 [sub_resource type="Animation" id="Animation_yu0ly"]

@@ -49,6 +49,7 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 		efeito.global_position = global_position
 		# Adiciona na cena principal (fase) para não sumir junto com o inimigo
 		get_tree().current_scene.add_child(efeito)
+		GameManager.tremer_camera(12.0, 8.0)
 		queue_free()
 		return
 		
@@ -63,14 +64,6 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 		
 	queue_free()
 
-
-func _on_area_matavel_body_entered(body: Node2D) -> void:
-	if !vivo:
-		return
-	if body.has_method("getIsDashing") and !body.getIsDashing():
-		if body.has_method("morrer"):
-			body.morrer()
-
 func _on_area_morrivel_body_entered(body: Node2D) -> void:
 	if !vivo:
 		return
@@ -78,7 +71,17 @@ func _on_area_morrivel_body_entered(body: Node2D) -> void:
 	if body.has_method("getIsDashing") and body.getIsDashing():
 		if body.has_method("addPontosEnemyKilled"):
 			body.addPontosEnemyKilled()
+			GameManager.aplicar_hitstop(0.05, 0.1)
+			GameManager.tremer_camera(12.0, 8.0)
 		morrer(body.global_position.y)
+
+func _on_area_matavel_body_entered(body: Node2D) -> void:
+	if !vivo:
+		return
+	
+	if body.has_method("getIsDashing") and !body.getIsDashing():
+		if body.has_method("morrer"):
+			body.morrer()
 
 func morrer(player_y: float = global_position.y) -> void:
 	if !vivo:

@@ -1,13 +1,16 @@
 extends Node
 
-var best_pontuacao : float = 0
+var best_pontuacao : int = 0
 var vidas_restantes : int = 3
 
 const vidas_maximas : int = 3
 
-var score1 : float = 0
-var score2 : float = 0
-var score3 : float = 0
+var score1 : int = 0
+var score2 : int = 0
+var score3 : int = 0
+
+var tremor_intensidade: float = 0.0
+var tremor_decaimento: float = 5.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,8 +18,22 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _process(delta: float) -> void:
+	if tremor_intensidade > 0.0:
+		# Diminui o tremor suavemente até zerar
+		tremor_intensidade = lerpf(tremor_intensidade, 0.0, tremor_decaimento * delta)
+		
+		var camera = get_viewport().get_camera_2d()
+		if is_instance_valid(camera):
+			camera.offset = Vector2(
+				randf_range(-tremor_intensidade, tremor_intensidade),
+				randf_range(-tremor_intensidade, tremor_intensidade)
+			)
+			
+			# Quando o tremor ficar imperceptível, zera completamente para centralizar a câmera
+			if tremor_intensidade < 0.1:
+				tremor_intensidade = 0.0
+				camera.offset = Vector2.ZERO
 
 func atualizar_pontuacao(pontuacao : int) -> void:
 	match vidas_restantes:
@@ -27,7 +44,7 @@ func atualizar_pontuacao(pontuacao : int) -> void:
 		1:
 			score3 = pontuacao
 
-func soma_score_final() -> float:
+func soma_score_final() -> int:
 	var result = score1 + score2 + score3
 	if result > best_pontuacao:
 		best_pontuacao = result
@@ -61,3 +78,19 @@ func trocar_pra_gameplay() -> void:
 func reseta_vidas() -> void:
 	vidas_restantes = vidas_maximas
 	
+
+func aplicar_hitstop(escala_tempo: float = 0.05, duracao_real: float = 0.08) -> void:
+	Engine.time_scale = escala_tempo
+	
+	# Os parâmetros (true, false, true) garantem que o timer use o tempo real do relógio,
+	# ignorando o Engine.time_scale que acabamos de diminuir!
+	await get_tree().create_timer(duracao_real, true, false, true).timeout
+	
+	Engine.time_scale = 1.0
+
+# Chame esta função de qualquer script passando a força (em pixels) e a rapidez que o tremor some
+func tremer_camera(forca: float = 8.0, decaimento: float = 10.0) -> void:
+	# Garante que um tremor fraco não sobrescreva um tremor mais forte que já esteja acontecendo
+	if forca > tremor_intensidade:
+		tremor_intensidade = forca
+		tremor_decaimento = decaimento

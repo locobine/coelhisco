@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var morreu := false
 
+var speed_inicial = 450.0
 var speed_atual = 450.0
 const CHAIN_MAX_LENGTH = 800.0
 const JUMP_VELOCITY = -600.0
@@ -10,7 +11,7 @@ const JUMP_CUT_MULTIPLIER: float = 0.4 # Quanto menor, mais seco/baixo é o pulo
 
 const DASH_SPEED = 200.0
 const DASH_DURATION = 0.5
-const DASH_COOLDOWN_MAX = 2.0  # Tempo de espera em segundos entre um dash e outro
+const DASH_COOLDOWN_MAX = 1.2  # Tempo de espera em segundos entre um dash e outro
 var dash_cooldown_timer = 0.0  # Cronômetro que vai diminuindo até chegar a 0
 
 const HOOK_COOLDOWN_MAX = 0.5
@@ -48,8 +49,8 @@ var comboInimigosKilled: int = 0
 var pontuacao: float = 0.0
 @onready var label_pontuacao = $"../CanvasLayer/LabelPontuacao" # Ajuste o caminho para a sua UI
 @export var fonte_tamanho_inicial: int = 24
-@export var fonte_tamanho_maximo: int = 256
-@export var pontuacao_para_fonte_maxima: float = 100000.0 # Pontuação onde a fonte atinge o tamanho máximo
+@export var fonte_tamanho_maximo: int = 192
+@export var pontuacao_para_fonte_maxima: float = 10000.0 # Pontuação onde a fonte atinge o tamanho máximo
 var ultimo_tamanho_fonte: int = -1
 const VALORUPDATESCORE = 100.0
 
@@ -119,6 +120,9 @@ func _physics_process(delta: float) -> void:
 		verificar_colisao_parede()
 		
 		particulas_poeira.emitting = no_chao
+		atualizar_ui_pontuacao()
+		if is_instance_valid(label_pontuacao):
+			label_pontuacao.text = str(roundi(pontuacao))
 		
 		if chain.hooked:
 			if sprite.animation != "Hooked":
@@ -130,6 +134,8 @@ func _physics_process(delta: float) -> void:
 			if passou_do_limite or passou_do_ponto_x:
 				soltar_corrente()
 				chain_velocity = Vector2.ZERO
+				if jump_count > 0: #se quebrou a corrente por segurar até o fim, ganha 1 pulo
+					jump_count -= 1
 			else:
 				chain_velocity = to_local(chain.tip).normalized() * CHAIN_PULL
 				
@@ -151,8 +157,6 @@ func _physics_process(delta: float) -> void:
 			chain_velocity = Vector2.ZERO
 			if is_hooking and chain.current_length > CHAIN_MAX_LENGTH:
 				soltar_corrente()
-				if jump_count > 0:
-					jump_count -= 1
 		velocity += chain_velocity
 		
 		if is_dashing:
@@ -170,9 +174,9 @@ func _physics_process(delta: float) -> void:
 			pontuacao += pontos_deste_frame
 
 		# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
-			atualizar_ui_pontuacao()
-			if is_instance_valid(label_pontuacao):
-				label_pontuacao.text = str(floor(pontuacao))
+			#atualizar_ui_pontuacao()
+			#if is_instance_valid(label_pontuacao):
+			#	label_pontuacao.text = str(floor(pontuacao))
 			return
 		
 		if is_sliding:
@@ -184,9 +188,9 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 			pontos_deste_frame = velocity.x * delta * 0.1
 			pontuacao += pontos_deste_frame
-			atualizar_ui_pontuacao()
-			if is_instance_valid(label_pontuacao):
-				label_pontuacao.text = str(floor(pontuacao))
+			#atualizar_ui_pontuacao()
+			#if is_instance_valid(label_pontuacao):
+			#	label_pontuacao.text = str(roundi(pontuacao))
 			return
 		
 		if not no_chao:
@@ -260,9 +264,9 @@ func _physics_process(delta: float) -> void:
 		if sprite.animation != "Death":
 			sprite.play("Death")
 	# Atualiza o texto na tela (arredondando para número inteiro para não mostrar os decimais)
-	atualizar_ui_pontuacao()
-	if is_instance_valid(label_pontuacao):
-		label_pontuacao.text = str(floor(pontuacao))
+	#atualizar_ui_pontuacao()
+	#if is_instance_valid(label_pontuacao):
+	#	label_pontuacao.text = str(roundi(pontuacao))
 
 
 func verificar_chao_com_raycast() -> void:
@@ -353,9 +357,11 @@ func atirar_corrente() -> void:
 
 func morrer() -> void:
 	morreu = true
+	particulas_poeira.emitting = false
 	sprite.play("Death")
 	# 1. Envia a pontuação para o script global
-	GameManager.atualizar_pontuacao(pontuacao)
+	GameManager.atualizar_pontuacao(roundi(pontuacao))
+	print(pontuacao)
 	
 	# 2. Desativa o processamento do Player para ele não se mover nem receber inputs
 	#set_physics_process(false)
@@ -430,7 +436,9 @@ func atualizar_ui_pontuacao() -> void:
 	# Só atualiza a fonte na engine se o tamanho realmente mudou desde a última vez!
 	if tamanho_atual != ultimo_tamanho_fonte:
 		ultimo_tamanho_fonte = tamanho_atual
-		label_pontuacao.add_theme_font_size_override("font_size", tamanho_atual)
+		if label_pontuacao.label_settings:
+			label_pontuacao.label_settings.font_size = tamanho_atual
+
 
 
 func addPontosEnemyKilled() -> void:

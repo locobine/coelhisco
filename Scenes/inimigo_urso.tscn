@@ -8,7 +8,7 @@ radius = 58.0
 height = 156.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0cr4r"]
-radius = 73.0
+radius = 58.0
 height = 208.0
 
 [sub_resource type="Animation" id="Animation_wwi0v"]

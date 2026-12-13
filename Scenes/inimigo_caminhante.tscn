@@ -28,6 +28,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8h7h8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cr4r"]
+size = Vector2(12.608692, 20)
 
 [sub_resource type="Animation" id="Animation_dt5i7"]
 length = 0.001
@@ -78,12 +79,12 @@ autoplay = "default"
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=431802179]
 
 [node name="RayCastChao" type="RayCast2D" parent="." unique_id=54428319]
-target_position = Vector2(0, 100)
+target_position = Vector2(0, 150)
 collision_mask = 2
 
 [node name="RayCastFrente" type="RayCast2D" parent="." unique_id=911078954]
 position = Vector2(32, 0)
-target_position = Vector2(0, 100)
+target_position = Vector2(0, 150)
 collision_mask = 2
 
 [node name="area_matavel" type="Area2D" parent="." unique_id=1405745674]
@@ -96,6 +97,7 @@ debug_color = Color(0.9954329, 0, 0.21328416, 0.41960785)
 [node name="area_morrivel" type="Area2D" parent="." unique_id=222089495]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_morrivel" unique_id=833731202]
+position = Vector2(-4.7683716e-07, 0)
 scale = Vector2(4.6000013, 5.4800005)
 shape = SubResource("RectangleShape2D_0cr4r")
 

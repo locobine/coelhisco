@@ -16,6 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://gmsaaggebcbd" path="res://Spritesheets/Resources/cabeça coelhisco mini.png" id="12_jkdf5"]
 [ext_resource type="Script" uid="uid://dw2xi21jaid5p" path="res://Scripts/canvas_layer_gameplay.gd" id="12_wsu2k"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_52pwe"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="Gradient" id="Gradient_6iyac"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0.52597404, 0.6038961, 0.6948052)
@@ -63,6 +67,7 @@ script = ExtResource("12_wsu2k")
 offset_right = 1920.0
 offset_bottom = 120.0
 text = "00000"
+label_settings = SubResource("LabelSettings_52pwe")
 horizontal_alignment = 1
 
 [node name="BarraVidas" type="HBoxContainer" parent="CanvasLayer" unique_id=1253374025]

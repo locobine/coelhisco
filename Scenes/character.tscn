@@ -271,7 +271,7 @@ shape = SubResource("CapsuleShape2D_1g2gg")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1834373066]
 position = Vector2(0, 39)
-target_position = Vector2(0, 55)
+target_position = Vector2(0, 90)
 collision_mask = 2
 
 [node name="RayCastTeto" type="RayCast2D" parent="." unique_id=1076559466]
@@ -294,7 +294,7 @@ texture = ExtResource("38_t521p")
 
 [node name="NuvemGrande" type="Sprite2D" parent="PensamentoDash" unique_id=2141449275]
 z_index = 1
-position = Vector2(-27, -32)
+position = Vector2(-27, -30)
 texture = ExtResource("39_oslv8")
 
 [node name="ParticulasPoeira" type="GPUParticles2D" parent="." unique_id=1480421380]
