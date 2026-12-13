@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://m780fokwp5fx"]
+
+[ext_resource type="Script" uid="uid://biqdlk7b4evya" path="res://Scripts/explosao_tinta.gd" id="1_2wh7m"]
+[ext_resource type="Texture2D" uid="uid://bjvklbkm6x1bs" path="res://Spritesheets/Assets/Ink Splash.png" id="1_wptrk"]
+
+[sub_resource type="Curve" id="Curve_0cr4r"]
+_data = [Vector2(0, 0.10112369), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_arp66"]
+offsets = PackedFloat32Array(0.5, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[node name="ExplosaoTinta" type="Node2D" unique_id=237703640]
+script = ExtResource("1_2wh7m")
+
+[node name="ManchaPrincipal" type="CPUParticles2D" parent="." unique_id=2093511572]
+emitting = false
+amount = 1
+texture = ExtResource("1_wptrk")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+gravity = Vector2(0, 0)
+angle_max = 360.0
+scale_amount_curve = SubResource("Curve_0cr4r")
+color_ramp = SubResource("Gradient_arp66")
+
+[node name="Gotas" type="CPUParticles2D" parent="." unique_id=1263530123]
+emitting = false
+texture = ExtResource("1_wptrk")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 120.0
+initial_velocity_max = 250.0
+angle_max = 360.0
+scale_amount_min = 0.05
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_0cr4r")
+color_ramp = SubResource("Gradient_arp66")

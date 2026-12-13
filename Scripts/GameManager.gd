@@ -39,7 +39,7 @@ func zerar_scores() -> void:
 	score3 = 0
 
 func jogador_faleceu() -> void:
-	vidas_restantes -= 1
+	#vidas_restantes -= 1
 	trocar_pra_runover()
 
 func trocar_pra_gameover() -> void:
@@ -47,7 +47,7 @@ func trocar_pra_gameover() -> void:
 
 func trocar_pra_runover() -> void:
 	await get_tree().create_timer(1.5).timeout
-	
+	vidas_restantes -= 1
 	get_tree().change_scene_to_file("res://Scenes/menu_intermed.tscn")
 
 func trocar_pra_menuIni() -> void:

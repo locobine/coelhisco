@@ -1,6 +1,8 @@
 extends Node2D
 class_name Bear
 
+const EXPLOSAO_TINTA = preload("res://Scenes/explosao_tinta.tscn")
+
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var sprite := $Sprite2D
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
@@ -45,6 +47,12 @@ func _process(delta: float) -> void:
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	# Se já morreu e saiu da tela por qualquer lado (direita, cima ou baixo), pode apagar direto
 	if not vivo:
+		var efeito = EXPLOSAO_TINTA.instantiate()
+		efeito.global_position = global_position
+		#efeito.global_position.y -= 50.0
+		efeito.configurar_tamanho(1.5)
+		# Adiciona na cena principal (fase) para não sumir junto com o inimigo
+		get_tree().current_scene.add_child(efeito)
 		queue_free()
 		return
 		
@@ -86,7 +94,7 @@ func morrer() -> void:
 	
 	# Dá o impulso para cima e um empurrãozinho para a direita (impacto do dash)
 	velocidade_y = impulso_pulo_morte
-	velocidade_x = 100.0 + randf_range(-50.0, 100.0)
+	velocidade_x = 400.0 + randf_range(-50.0, 100.0)
 	
 	# Desativa as áreas de colisão para não interferir em mais nada
 	$area_morrivel.set_deferred("monitoring", false)

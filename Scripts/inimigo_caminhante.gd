@@ -1,6 +1,8 @@
 extends Node2D
 class_name Walker
 
+const EXPLOSAO_TINTA = preload("res://Scenes/explosao_tinta.tscn")
+
 @export var velocidade: float = 150.0
 
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
@@ -95,6 +97,10 @@ func _atualizar_posicao_no_chao() -> void:
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	# Se já morreu e saiu da tela por qualquer lado (direita, cima ou baixo), pode apagar direto
 	if not vivo:
+		var efeito = EXPLOSAO_TINTA.instantiate()
+		efeito.global_position = global_position
+		# Adiciona na cena principal (fase) para não sumir junto com o inimigo
+		get_tree().current_scene.add_child(efeito)
 		queue_free()
 		return
 		
@@ -137,7 +143,7 @@ func morrer() -> void:
 	
 	# Dá o impulso para cima e um empurrãozinho para a direita (impacto do dash)
 	velocidade_y = impulso_pulo_morte
-	velocidade_x = 1400.0 + randf_range(-200.0, 200.0)
+	velocidade_x = 2300.0 + randf_range(-200.0, 200.0)
 	
 	# Desativa as áreas de colisão para não interferir em mais nada
 	$area_morrivel.set_deferred("monitoring", false)

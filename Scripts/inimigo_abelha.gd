@@ -1,6 +1,8 @@
 extends Node2D
 class_name Bee
 
+const EXPLOSAO_TINTA = preload("res://Scenes/explosao_tinta.tscn")
+
 @onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
 @export var gravidade_morte: float = 1500.0
@@ -36,6 +38,10 @@ func _process(delta: float) -> void:
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	# Se já morreu e saiu da tela por qualquer lado (direita, cima ou baixo), pode apagar direto
 	if not vivo:
+		var efeito = EXPLOSAO_TINTA.instantiate()
+		efeito.global_position = global_position
+		# Adiciona na cena principal (fase) para não sumir junto com o inimigo
+		get_tree().current_scene.add_child(efeito)
 		queue_free()
 		return
 		
@@ -83,7 +89,7 @@ func morrer(player_y: float = global_position.y) -> void:
 	var impulso_final: float = impulso_pulo_morte + (diferenca_y * multiplicador_impacto_y)
 	
 	velocidade_y = clamp(impulso_final, impulso_max_cima, impulso_max_baixo)
-	velocidade_x = 2000.0 + randf_range(-300.0, 300.0)
+	velocidade_x = 3000.0 + randf_range(-300.0, 300.0)
 	
 	# Desativa as áreas de colisão para não interferir em mais nada
 	$area_morrivel.set_deferred("monitoring", false)

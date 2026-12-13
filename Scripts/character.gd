@@ -3,7 +3,7 @@ extends CharacterBody2D
 var morreu := false
 
 var speed_atual = 450.0
-const CHAIN_MAX_LENGTH = 750.0
+const CHAIN_MAX_LENGTH = 800.0
 const JUMP_VELOCITY = -600.0
 const MAX_JUMPS = 2
 const JUMP_CUT_MULTIPLIER: float = 0.4 # Quanto menor, mais seco/baixo é o pulo ao soltar o botão rapidamente (experimente entre 0.3 e 0.5)
@@ -58,6 +58,8 @@ const VALORUPDATESCORE = 100.0
 @onready var raycast = $RayCast2D # Adicione o seu nó RayCast2D aqui
 @onready var chain = $Chain
 @onready var raycastTeto = $RayCastTeto
+@onready var particulas_poeira: GPUParticles2D = $ParticulasPoeira
+
 
 func _ready():
 	# Garante que o RayCast está ativo
@@ -116,6 +118,8 @@ func _physics_process(delta: float) -> void:
 		# Verifica colisão com paredes (Morte)
 		verificar_colisao_parede()
 		
+		particulas_poeira.emitting = no_chao
+		
 		if chain.hooked:
 			if sprite.animation != "Hooked":
 				sprite.play("Hooked")
@@ -147,6 +151,8 @@ func _physics_process(delta: float) -> void:
 			chain_velocity = Vector2.ZERO
 			if is_hooking and chain.current_length > CHAIN_MAX_LENGTH:
 				soltar_corrente()
+				if jump_count > 0:
+					jump_count -= 1
 		velocity += chain_velocity
 		
 		if is_dashing:

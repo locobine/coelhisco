@@ -1,6 +1,8 @@
 extends Node2D
 class_name Fox
 
+const EXPLOSAO_TINTA = preload("res://Scenes/explosao_tinta.tscn")
+
 # 🌟 Configurações do movimento flutuante (Podes ajustar no Inspetor)
 @export var amplitude : float = 50.0
 @export var velocidade_flutuar : float = 3.0
@@ -43,6 +45,10 @@ func _process(delta: float) -> void:
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	# Se já morreu e saiu da tela por qualquer lado (direita, cima ou baixo), pode apagar direto
 	if not vivo:
+		var efeito = EXPLOSAO_TINTA.instantiate()
+		efeito.global_position = global_position
+		# Adiciona na cena principal (fase) para não sumir junto com o inimigo
+		get_tree().current_scene.add_child(efeito)
 		queue_free()
 		return
 		
@@ -88,7 +94,7 @@ func morrer(player_y: float = global_position.y) -> void:
 	var impulso_final: float = impulso_pulo_morte + (diferenca_y * multiplicador_impacto_y)
 	
 	velocidade_y = clamp(impulso_final, impulso_max_cima, impulso_max_baixo)
-	velocidade_x = 1400.0 + randf_range(-200.0, 200.0)
+	velocidade_x = 2700.0 + randf_range(-200.0, 200.0)
 	
 	# Desativa as áreas de colisão para não interferir em mais nada
 	$area_morrivel.set_deferred("monitoring", false)
