@@ -94,7 +94,7 @@ func _on_area_morrivel_area_entered(area: Area2D) -> void:
 	if area.is_in_group("HitboxDash"):
 		if player.has_method("getIsDashing") and player.getIsDashing():
 			if player.has_method("addPontosEnemyKilled"):
-				player.addPontosEnemyKilled()
+				GameManager.mostrar_pontos(global_position, player.addPontosEnemyKilled(), Color.ORANGE_RED)
 				GameManager.aplicar_hitstop(0.05, 0.1)
 				GameManager.tremer_camera(12.0, 8.0)
 				AudioManager.play_sfx_enemyHit()

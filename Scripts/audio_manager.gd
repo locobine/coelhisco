@@ -52,7 +52,6 @@ func play_bgm_gameplay() -> void:
 func play_bgm_defeat() -> void:
 	_tocar_bgm(bgm[2])
 
-	
 func play_sfx_playerJump():
 	play_sfx(sfx_playerJump)
 	
@@ -117,6 +116,17 @@ func toggle_bus(bus_name: String) -> void:
 	if idx != -1:
 		AudioServer.set_bus_mute(idx, !AudioServer.is_bus_mute(idx))
 
+func fade_out_music(duracao: float = 0.5) -> void:
+	if not $Music.playing:
+		return
+		
+	var tween := create_tween()
+	# Diminui o volume_linear até 0.0 (silêncio)
+	tween.tween_property($Music, "volume_linear", 0.0, duracao)
+	await tween.finished
+	$Music.stop()
+	# Restaura o volume padrão para a próxima música tocar na altura normal
+	$Music.volume_linear = 1.0
 
 func _on_music_finished() -> void:
 	play_music()

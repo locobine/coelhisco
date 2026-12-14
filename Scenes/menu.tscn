@@ -2,13 +2,33 @@
 
 [ext_resource type="Texture2D" uid="uid://cw6tkhdg328cv" path="res://Spritesheets/Resources/COELHISCO - Title Screen.png" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://d1prk2f213m5t" path="res://Scripts/menu.gd" id="1_xhh6f"]
+[ext_resource type="FontFile" uid="uid://brfjw7xksmem4" path="res://Spritesheets/Resources/titulos.ttf" id="3_158mb"]
+[ext_resource type="FontFile" uid="uid://uutjr5aqdboi" path="res://Spritesheets/Resources/textos.ttf" id="4_wwsa2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0cr4r"]
-font_size = 51
+font = ExtResource("3_158mb")
+font_size = 120
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7tgjp"]
+font = ExtResource("3_158mb")
+font_size = 80
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_1rerr"]
-font_size = 33
+font = ExtResource("3_158mb")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+outline_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_arp66"]
+font = ExtResource("4_wwsa2")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gdukd"]
+font = ExtResource("3_158mb")
+font_size = 24
 font_color = Color(0, 0, 0, 1)
 
 [node name="menu" type="Control" unique_id=1752902257]
@@ -24,21 +44,73 @@ texture = ExtResource("1_1rerr")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1499716167]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1576287405]
-offset_left = 1242.0
-offset_top = 464.0
-offset_right = 1282.0
-offset_bottom = 487.0
-text = "PRESS ENTER TO PLAY"
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.46600002
+anchor_right = 0.5
+anchor_bottom = 0.46600002
+offset_left = 313.0
+offset_top = -95.28003
+offset_right = 734.0
+offset_bottom = -0.2800293
+text = "Coelhisco"
 label_settings = SubResource("LabelSettings_0cr4r")
 uppercase = true
 
+[node name="Label3" type="Label" parent="CanvasLayer" unique_id=585541174]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.46600002
+anchor_right = 0.5
+anchor_bottom = 0.46600002
+offset_left = 208.0
+offset_top = -16.28003
+offset_right = 916.0
+offset_bottom = 114.71997
+text = "Aperte qualquer tecla
+para jogar"
+label_settings = SubResource("LabelSettings_7tgjp")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=2084895162]
-offset_left = 1217.0
-offset_top = 828.0
-offset_right = 1257.0
-offset_bottom = 851.0
-text = "Z = Jump or double jump
-X = Dash to kill enemies
-C = Slide under obstacles
-Mouse Click = Hook"
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 26.0
+offset_top = 220.0
+offset_right = 938.0
+offset_bottom = 413.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Z ou W= Pulo ou pulo duplo, carrega ao pisar no chao
+X ou D = Voadora para matar inimigos ou planar
+C ou S = Deslizar por obstaculos ou acelerar queda
+Botao Esquerdo Mouse = Corda ninja"
 label_settings = SubResource("LabelSettings_1rerr")
+
+[node name="Label4" type="Label" parent="CanvasLayer" unique_id=1257961266]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -303.0
+offset_top = -40.0
+offset_right = -51.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Por Aléxis Agra e Angelo Almeida"
+label_settings = SubResource("LabelSettings_arp66")
+
+[node name="Label5" type="Label" parent="CanvasLayer" unique_id=1868636490]
+offset_left = 22.0
+offset_top = 19.0
+offset_right = 177.0
+offset_bottom = 52.0
+text = "M = Silenciar Áudio"
+label_settings = SubResource("LabelSettings_gdukd")

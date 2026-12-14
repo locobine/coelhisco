@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://sdgnwr77jano" path="res://Scripts/area_morte.gd" id="1_gno3u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cr4r"]
-size = Vector2(3510, 96)
+size = Vector2(3510, 237)
 
 [node name="Area_Morte" type="Area2D" unique_id=1393884323]
 collision_layer = 16

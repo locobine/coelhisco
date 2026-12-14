@@ -2,18 +2,80 @@
 
 [ext_resource type="Script" uid="uid://cto4bfyg5mp1x" path="res://Scripts/menu_intermed.gd" id="1_878bs"]
 [ext_resource type="Texture2D" uid="uid://7q6xrt4m1v4r" path="res://Spritesheets/Assets/BackGround_Papel.png" id="1_j4g3j"]
+[ext_resource type="FontFile" uid="uid://brfjw7xksmem4" path="res://Spritesheets/Resources/titulos.ttf" id="3_2wj5w"]
+[ext_resource type="Texture2D" uid="uid://kfungyq4k25f" path="res://Spritesheets/Coelho/Coelhisco - death 1.png" id="4_0x7t1"]
+[ext_resource type="Texture2D" uid="uid://vovsxvw48rt8" path="res://Spritesheets/Coelho/Coelhisco - death 2.png" id="5_5bqql"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0cr4r"]
-font_size = 128
+font = ExtResource("3_2wj5w")
+font_size = 200
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_arp66"]
-font_size = 128
+font = ExtResource("3_2wj5w")
+font_size = 200
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_gdukd"]
-font_size = 128
+font = ExtResource("3_2wj5w")
+font_size = 200
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_46hu0"]
+font = ExtResource("3_2wj5w")
+font_size = 140
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0cr4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0x7t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5bqql")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_2wj5w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-195, -266)]
+}
+
+[sub_resource type="Animation" id="Animation_0x7t1"]
+resource_name = "char_caindo"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-195, -271), Vector2(-195, 1118)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5bqql"]
+_data = {
+&"RESET": SubResource("Animation_2wj5w"),
+&"char_caindo": SubResource("Animation_0x7t1")
+}
 
 [node name="menuIntermed" type="Control" unique_id=970358197]
 layout_mode = 3
@@ -70,3 +132,29 @@ text = "Score 3"
 label_settings = SubResource("LabelSettings_gdukd")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=2041300840]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Resultados Parciais"
+label_settings = SubResource("LabelSettings_46hu0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer" unique_id=2008466872]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Pressione Qualquer Tecla"
+label_settings = SubResource("LabelSettings_46hu0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/MarginContainer" unique_id=1036109917]
+position = Vector2(-195, -266)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_0cr4r")
+autoplay = "default"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1675032416]
+root_node = NodePath("../PanelContainer/MarginContainer/AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_5bqql")

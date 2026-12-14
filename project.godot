@@ -19,12 +19,13 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://wugvjeclbys6"
 AudioManager="*uid://bf7fyngmjkgts"
+SceneTransition="*uid://micysawguho4"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=2
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [dotnet]

@@ -265,7 +265,7 @@ position = Vector2(0, 22)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1710414656]
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_23o0p")
-animation = &"Running"
+animation = &"Dashing"
 autoplay = "Running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416090841]

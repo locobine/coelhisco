@@ -2,15 +2,65 @@
 
 [ext_resource type="Script" uid="uid://b8xlqaj2ei75b" path="res://Scripts/gameover.gd" id="1_qpupn"]
 [ext_resource type="Texture2D" uid="uid://7q6xrt4m1v4r" path="res://Spritesheets/Assets/BackGround_Papel.png" id="2_2oltb"]
+[ext_resource type="FontFile" uid="uid://brfjw7xksmem4" path="res://Spritesheets/Resources/titulos.ttf" id="3_fd00b"]
+[ext_resource type="Texture2D" uid="uid://btq24ditx6mh7" path="res://Spritesheets/Coelho/Coelhisco - voadora 1.png" id="3_kaio3"]
 [ext_resource type="Texture2D" uid="uid://bec143lhrjrie" path="res://Spritesheets/Coelho/defeat4.png" id="3_vnjje"]
 [ext_resource type="Texture2D" uid="uid://11iydswuh6po" path="res://Spritesheets/Coelho/defeat5.png" id="4_6kwjr"]
+[ext_resource type="Texture2D" uid="uid://csaxee52k62u2" path="res://Spritesheets/Coelho/Coelhisco - voadora 2.png" id="4_fd00b"]
+[ext_resource type="Texture2D" uid="uid://4iwjvjgfhnsw" path="res://Spritesheets/Coelho/defeat1.png" id="5_a57xw"]
+[ext_resource type="Texture2D" uid="uid://bvr443n1w456c" path="res://Spritesheets/Coelho/Coelhisco - voadora 3.png" id="5_htow7"]
+[ext_resource type="Texture2D" uid="uid://cijikc8asfgdl" path="res://Spritesheets/Coelho/defeat2.png" id="6_qjy16"]
+[ext_resource type="Texture2D" uid="uid://bfviewmw01dv8" path="res://Spritesheets/Coelho/Coelhisco - fall 1.png" id="6_x77li"]
+[ext_resource type="Texture2D" uid="uid://c162n4jqbgm1e" path="res://Spritesheets/Coelho/defeat3.png" id="7_26hfm"]
+[ext_resource type="Texture2D" uid="uid://dmt3v0ag612iq" path="res://Spritesheets/Coelho/Coelhisco - fall 2.png" id="7_x0mlc"]
+[ext_resource type="Texture2D" uid="uid://84mxbs2iooyd" path="res://Spritesheets/Coelho/Coelhisco - fall 3.png" id="8_u6usc"]
+[ext_resource type="Texture2D" uid="uid://dur1aka0xe6tg" path="res://Spritesheets/Coelho/Coelhisco - jump 1.png" id="11_g2cej"]
+[ext_resource type="Texture2D" uid="uid://c7xa636d85e5x" path="res://Spritesheets/Coelho/Coelhisco - jump 2.png" id="12_my6k3"]
+[ext_resource type="Texture2D" uid="uid://b03lkve1vpjxd" path="res://Spritesheets/Coelho/Coelhisco - jump 3.png" id="13_daxcd"]
+[ext_resource type="Texture2D" uid="uid://cdm37eba2u2ro" path="res://Spritesheets/Coelho/Coelhisco - run 1.png" id="14_hmfad"]
+[ext_resource type="Texture2D" uid="uid://oaaqv38ck0g4" path="res://Spritesheets/Coelho/Coelhisco - run 2.png" id="15_rv8xd"]
+[ext_resource type="Texture2D" uid="uid://cjslag77usdmi" path="res://Spritesheets/Coelho/Coelhisco - run 3.png" id="16_n1885"]
+[ext_resource type="Texture2D" uid="uid://ccffw6gk1k6u6" path="res://Spritesheets/Coelho/Coelhisco - slide 1.png" id="17_jvaxd"]
+[ext_resource type="Texture2D" uid="uid://cb1d4d204rad4" path="res://Spritesheets/Coelho/Coelhisco - slide 2.png" id="18_fd1je"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2oltb"]
-font_size = 51
+font = ExtResource("3_fd00b")
+font_size = 100
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0cr4r"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kaio3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fd00b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_htow7")
+}],
+"loop": 0,
+"name": &"Dashing",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_x77li")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x0mlc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u6usc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x0mlc")
+}],
+"loop": 1,
+"name": &"Falling",
+"speed": 8.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_vnjje")
@@ -19,13 +69,176 @@ animations = [{
 "texture": ExtResource("4_6kwjr")
 }],
 "loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_g2cej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_my6k3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_daxcd")
+}],
+"loop": 0,
+"name": &"Jumping",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_hmfad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rv8xd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_n1885")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rv8xd")
+}],
+"loop": 1,
+"name": &"Running",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_jvaxd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_fd1je")
+}],
+"loop": 1,
+"name": &"Sliding",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_a57xw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qjy16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_26hfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vnjje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6kwjr")
+}],
+"loop": 0,
 "name": &"default",
 "speed": 8.0
 }]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qpupn"]
-font_size = 57
+font = ExtResource("3_fd00b")
+font_size = 100
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_fd00b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CoelhiscoIdle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(308, 551)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CoelhiscoIdle:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_htow7"]
+resource_name = "animacao_menu_idle"
+length = 52.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CoelhiscoIdle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 10, 11.000001, 20.000002, 21.500002, 30.000002, 31, 40, 40.2, 40.433334, 40.666668, 40.9, 45.000004, 50.000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(308, -359), Vector2(308, 551), Vector2(308, 551), Vector2(2282, 551), Vector2(2282, 551), Vector2(-360, 551), Vector2(-360, 551), Vector2(2285, 551), Vector2(2285, 551), Vector2(1657, 551), Vector2(1021, 140), Vector2(396, 551), Vector2(-366, 551), Vector2(-366, -349), Vector2(376, -349)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 10, 20, 30, 40, 40.2, 40.433334, 40.666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"cai"
+}, {
+"args": [],
+"method": &"idla"
+}, {
+"args": [],
+"method": &"corre"
+}, {
+"args": [],
+"method": &"desliza"
+}, {
+"args": [],
+"method": &"dasha"
+}, {
+"args": [],
+"method": &"corre"
+}, {
+"args": [],
+"method": &"pula"
+}, {
+"args": [],
+"method": &"cai"
+}, {
+"args": [],
+"method": &"corre"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CoelhiscoIdle:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 20, 30, 40, 45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x77li"]
+_data = {
+&"RESET": SubResource("Animation_fd00b"),
+&"animacao_menu_idle": SubResource("Animation_htow7")
+}
 
 [node name="gameover" type="Control" unique_id=944914087]
 layout_mode = 3
@@ -44,30 +257,43 @@ texture = ExtResource("2_2oltb")
 offset = Vector2(300, 200)
 
 [node name="Message" type="Label" parent="CanvasLayer" unique_id=1046762055]
-offset_left = 806.0
-offset_top = 430.0
-offset_right = 898.0
-offset_bottom = 505.0
-text = "GAME OVER
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "FIM DE JOGO
 5936
-Click To Exit"
+PRESSIONE QUALQUER TECLA"
 label_settings = SubResource("LabelSettings_2oltb")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CoelhiscoIdle" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1536523452]
-position = Vector2(546, 523)
+position = Vector2(308, 551)
 sprite_frames = SubResource("SpriteFrames_0cr4r")
+animation = &"Idle"
 autoplay = "default"
-frame_progress = 0.8898999
 
 [node name="Best" type="Label" parent="CanvasLayer" unique_id=813786073]
-offset_left = 889.0
-offset_top = 791.0
-offset_right = 1038.0
-offset_bottom = 950.0
+anchors_preset = -1
+anchor_left = 0.50200003
+anchor_top = 1.0
+anchor_right = 0.50200003
+anchor_bottom = 1.0
+offset_left = -964.8401
+offset_top = -280.0
+offset_right = 956.1599
+offset_bottom = -119.0
 text = "BEST:
 6969"
 label_settings = SubResource("LabelSettings_qpupn")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=2093369352]
+libraries/ = SubResource("AnimationLibrary_x77li")
+
+[connection signal="animation_finished" from="CanvasLayer/CoelhiscoIdle" to="." method="_on_coelhisco_idle_animation_finished"]

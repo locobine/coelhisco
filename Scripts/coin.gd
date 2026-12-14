@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
 	if body.has_method("addPontosCoinCollected"):
-		body.addPontosCoinCollected()
+		GameManager.mostrar_pontos(global_position, body.addPontosCoinCollected(), Color.YELLOW)
 		AudioManager.play_sfx_pegarCoin()
 	queue_free()
 

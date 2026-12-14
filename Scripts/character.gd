@@ -10,7 +10,7 @@ const JUMP_VELOCITY = -600.0
 const MAX_JUMPS = 2
 const JUMP_CUT_MULTIPLIER: float = 0.4 # Quanto menor, mais seco/baixo é o pulo ao soltar o botão rapidamente (experimente entre 0.3 e 0.5)
 
-const DASH_SPEED = 200.0
+const DASH_SPEED = 300.0
 const DASH_DURATION = 0.5
 const DASH_COOLDOWN_MAX = 1.2  # Tempo de espera em segundos entre um dash e outro
 var dash_cooldown_timer = 0.0  # Cronômetro que vai diminuindo até chegar a 0
@@ -64,6 +64,7 @@ const VALORUPDATESCORE = 100.0
 
 
 func _ready():
+	AudioManager.play_bgm_gameplay()
 	# Garante que o RayCast está ativo
 	raycast.enabled = true
 	
@@ -86,6 +87,8 @@ func _ready():
 		altura_normal = collision_shape.shape.size.y
 		
 	posicao_y_normal = collision_shape.position.y
+	comboInimigosKilled = 0
+	comboMoedasColetadas = 0
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -100,8 +103,8 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if !morreu:
 		var pontos_deste_frame := 0.0
-		#if global_position.y > 1580:
-		#	morrer()
+		if global_position.y > 1750:
+			morrer()
 		if dash_cooldown_timer > 0:
 			dash_cooldown_timer -= delta
 		else:
@@ -137,6 +140,7 @@ func _physics_process(delta: float) -> void:
 				chain_velocity = Vector2.ZERO
 				if jump_count > 0: #se quebrou a corrente por segurar até o fim, ganha 1 pulo
 					jump_count -= 1
+					GameManager.mostrar_pontos_string(global_position, "+1 Jump", Color.ORANGE_RED)
 			else:
 				chain_velocity = to_local(chain.tip).normalized() * CHAIN_PULL
 				
@@ -227,7 +231,7 @@ func _physics_process(delta: float) -> void:
 				no_chao = false # Desgruda do chão imediatamente ao pular
 				AudioManager.play_sfx_playerJump()
 		
-		if Input.is_action_just_released("Jump") and velocity.y < 0:
+		if Input.is_action_just_released("Jump") and velocity.y < 0 and !is_hooking:
 			velocity.y *= JUMP_CUT_MULTIPLIER
 			
 		if Input.is_action_just_pressed("Dash") and dash_cooldown_timer <= 0 and !is_hooking and !is_sliding:
@@ -445,15 +449,18 @@ func atualizar_ui_pontuacao() -> void:
 			label_pontuacao.label_settings.font_size = tamanho_atual
 
 
-func addPontosEnemyKilled() -> void:
+func addPontosEnemyKilled() -> int:
 	comboInimigosKilled += 1
 	pontuacao += 100 * comboInimigosKilled
 	dash_cooldown_timer = 0.0     #reseta dash
+	#GameManager.mostrar_pontos_string(global_position, "\nDash Reset", Color.ORANGE_RED)
 	dashTimer = DASH_DURATION
+	return 100 * comboInimigosKilled
 
-func addPontosCoinCollected() -> void:
+func addPontosCoinCollected() -> int:
 	comboMoedasColetadas += 1
 	pontuacao += 1000 * comboMoedasColetadas
+	return 1000 * comboMoedasColetadas
 
 func zeraCombo() -> void:
 	comboInimigosKilled = 0

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cov8yvtup18o0"]
+
+[ext_resource type="Script" uid="uid://drs53sjk36kpu" path="res://Scripts/texto_flutuante.gd" id="1_dtah0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0cr4r"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[node name="TextoFlutuante" type="CanvasLayer" unique_id=1809417385]
+layer = 9
+script = ExtResource("1_dtah0")
+
+[node name="Label" type="Label" parent="." unique_id=394330140]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_0cr4r")
+horizontal_alignment = 1
+vertical_alignment = 1

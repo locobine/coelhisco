@@ -10,12 +10,12 @@ tile_map_data = PackedByteArray("AAANADcAAQAAAAEAAAANADgAAQAAAAIAAAANADkAAQAAAAM
 tile_set = ExtResource("1_7s7wk")
 
 [node name="PontoDeSaida" type="Marker2D" parent="." unique_id=1860013211]
-position = Vector2(1366, 0)
+position = Vector2(1423, 0)
 
 [node name="Enemy_Spawner" parent="." unique_id=733692728 instance=ExtResource("2_bta4y")]
 position = Vector2(802, 478)
 enemy_type = 3
 
 [node name="Enemy_Spawner2" parent="." unique_id=1759943340 instance=ExtResource("2_bta4y")]
-position = Vector2(1102, 806)
+position = Vector2(1185, 796)
 enemy_type = 4
