@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b13w4155jrnr6"]
+
+[ext_resource type="Script" uid="uid://sdgnwr77jano" path="res://Scripts/area_morte.gd" id="1_gno3u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cr4r"]
+size = Vector2(3510, 96)
+
+[node name="Area_Morte" type="Area2D" unique_id=1393884323]
+collision_layer = 16
+script = ExtResource("1_gno3u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=950807396]
+shape = SubResource("RectangleShape2D_0cr4r")
+debug_color = Color(1, 0.0028010171, 0.093188755, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

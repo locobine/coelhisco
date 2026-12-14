@@ -36,6 +36,7 @@ func _on_body_entered(body: Node2D) -> void:
 	# Uma boa prática: verificar se o corpo realmente tem a função para evitar erros de crash
 	if body.has_method("addPontosCoinCollected"):
 		body.addPontosCoinCollected()
+		AudioManager.play_sfx_pegarCoin()
 	queue_free()
 
 

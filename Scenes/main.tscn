@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dbhdxqbes0p4f" path="res://Scenes/map_chunk_0.tscn" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://d5lk4lmwvip8" path="res://Scripts/map_manager.gd" id="3_21xkr"]
 [ext_resource type="Script" uid="uid://cam7bjlywevee" path="res://Scripts/camera_2d.gd" id="3_hptm8"]
+[ext_resource type="PackedScene" uid="uid://b13w4155jrnr6" path="res://Scenes/area_morte.tscn" id="3_k12tt"]
 [ext_resource type="PackedScene" uid="uid://m3ftynbsuldb" path="res://Scenes/map_chunk_1.tscn" id="5_344ge"]
 [ext_resource type="PackedScene" uid="uid://bpvkpfhhf8tm0" path="res://Scenes/map_chunk_2.tscn" id="6_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://16nkgg8b5ae6" path="res://Scenes/map_chunk_3.tscn" id="7_hptm8"]
@@ -15,6 +16,15 @@
 [ext_resource type="Texture2D" uid="uid://cxpu7xveg8gca" path="res://Spritesheets/Assets/crosshair.png" id="12_6iyac"]
 [ext_resource type="Texture2D" uid="uid://gmsaaggebcbd" path="res://Spritesheets/Resources/cabeça coelhisco mini.png" id="12_jkdf5"]
 [ext_resource type="Script" uid="uid://dw2xi21jaid5p" path="res://Scripts/canvas_layer_gameplay.gd" id="12_wsu2k"]
+
+[sub_resource type="Gradient" id="Gradient_k12tt"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_46hu0"]
+gradient = SubResource("Gradient_k12tt")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_arp66"]
+diffuse_texture = SubResource("GradientTexture2D_46hu0")
 
 [sub_resource type="LabelSettings" id="LabelSettings_52pwe"]
 font_size = 24
@@ -42,9 +52,30 @@ centered = false
 offset = Vector2(0, -315)
 
 [node name="FundoMesa" type="Sprite2D" parent="Parallax2D" unique_id=1219816180]
+z_index = 3
 texture = ExtResource("2_jkdf5")
 centered = false
 offset = Vector2(0, -630)
+
+[node name="Area_MorteSuperior" parent="Parallax2D" unique_id=1393884323 instance=ExtResource("3_k12tt")]
+z_index = 3
+position = Vector2(1755, -471)
+
+[node name="Area_MorteInferior" parent="Parallax2D" unique_id=101388566 instance=ExtResource("3_k12tt")]
+z_index = 4
+position = Vector2(1755, 1549)
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=1186005750]
+offset_top = -970.0
+offset_right = 3510.0
+offset_bottom = -626.0
+texture = SubResource("CanvasTexture_arp66")
+
+[node name="TextureRect2" type="TextureRect" parent="Parallax2D" unique_id=293631425]
+offset_top = 1712.0
+offset_right = 3510.0
+offset_bottom = 2056.0
+texture = SubResource("CanvasTexture_arp66")
 
 [node name="Character" parent="." unique_id=1980964755 instance=ExtResource("2_bo1nx")]
 z_index = 1

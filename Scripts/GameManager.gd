@@ -61,6 +61,7 @@ func jogador_faleceu() -> void:
 
 func trocar_pra_gameover() -> void:
 	get_tree().change_scene_to_file("res://Scenes/gameover.tscn")
+	AudioManager.play_bgm_defeat()
 
 func trocar_pra_runover() -> void:
 	await get_tree().create_timer(1.5).timeout
@@ -71,9 +72,11 @@ func trocar_pra_menuIni() -> void:
 	reseta_vidas()
 	zerar_scores()
 	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+	AudioManager.play_bgm_menu()
 
 func trocar_pra_gameplay() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+	AudioManager.play_bgm_gameplay()
 
 func reseta_vidas() -> void:
 	vidas_restantes = vidas_maximas

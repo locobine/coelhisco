@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bf7fyngmjkgts"]
+
+[ext_resource type="Script" uid="uid://bklb2haj5s1jl" path="res://Scripts/audio_manager.gd" id="1_sm2tf"]
+[ext_resource type="AudioStream" uid="uid://c84q0ciy5le6q" path="res://Audio/Music/Legends.mp3" id="2_qixve"]
+[ext_resource type="AudioStream" uid="uid://4iojc0jk4x85" path="res://Audio/Music/SuperHero_original.ogg" id="3_0hehx"]
+[ext_resource type="AudioStream" uid="uid://t0pa7je0vm8j" path="res://Audio/Music/Continue Theme (Full).wav" id="4_mjqhu"]
+[ext_resource type="AudioStream" uid="uid://bndcwr3gjsp7g" path="res://Audio/SFX/jump01.ogg" id="5_5nrbi"]
+[ext_resource type="AudioStream" uid="uid://br6kgkxuj13p" path="res://Audio/SFX/Explosion12.ogg" id="6_pn88s"]
+[ext_resource type="AudioStream" uid="uid://b6nuwqq2hnky6" path="res://Audio/SFX/Explosion8.ogg" id="7_fasow"]
+[ext_resource type="AudioStream" uid="uid://dwwibtkpf7axf" path="res://Audio/SFX/pencil.mp3" id="8_5nrbi"]
+[ext_resource type="AudioStream" uid="uid://bd75lmxd3fdy2" path="res://Audio/SFX/boom3.wav" id="9_fasow"]
+[ext_resource type="AudioStream" uid="uid://diwhufhpeyldn" path="res://Audio/SFX/coin02.ogg" id="9_vhwx7"]
+[ext_resource type="AudioStream" uid="uid://biyn8fkjwewy" path="res://Audio/SFX/explosion.wav" id="10_1bal0"]
+[ext_resource type="AudioStream" uid="uid://cpol2kc1q5m46" path="res://Audio/SFX/select02.ogg" id="10_bkjj7"]
+[ext_resource type="AudioStream" uid="uid://clq76glf4g4gw" path="res://Audio/SFX/Powerup6.ogg" id="11_dv115"]
+[ext_resource type="AudioStream" uid="uid://d2i4qg1yrrf3a" path="res://Audio/SFX/sfx_movement_footsteps1a.wav" id="14_1bal0"]
+
+[node name="AudioManager" type="Node" unique_id=807512388 node_paths=PackedStringArray("streamPlayers")]
+script = ExtResource("1_sm2tf")
+bgm = Array[AudioStream]([ExtResource("2_qixve"), ExtResource("3_0hehx"), ExtResource("4_mjqhu")])
+streamPlayers = [NodePath("SFX1"), NodePath("SFX2"), NodePath("SFX3"), NodePath("SFX4"), NodePath("SFX5"), NodePath("SFX6"), NodePath("SFX7"), NodePath("SFX8"), NodePath("SFX9"), NodePath("SFX10")]
+sfx_playerJump = ExtResource("5_5nrbi")
+sfx_playerDash = ExtResource("6_pn88s")
+sfx_playerSlide = ExtResource("7_fasow")
+sfx_playerHook = ExtResource("8_5nrbi")
+sfx_enemyHit = ExtResource("9_fasow")
+sfx_enemyDie = ExtResource("10_1bal0")
+sfx_pegarCoin = ExtResource("9_vhwx7")
+sfx_select = ExtResource("10_bkjj7")
+sfx_playerHit = ExtResource("11_dv115")
+sfx_playerWalk = ExtResource("14_1bal0")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=210195889]
+
+[node name="SFX1" type="AudioStreamPlayer" parent="." unique_id=1115026629]
+
+[node name="SFX2" type="AudioStreamPlayer" parent="." unique_id=1775680688]
+
+[node name="SFX3" type="AudioStreamPlayer" parent="." unique_id=404499826]
+
+[node name="SFX4" type="AudioStreamPlayer" parent="." unique_id=2086318637]
+
+[node name="SFX5" type="AudioStreamPlayer" parent="." unique_id=502850615]
+
+[node name="SFX6" type="AudioStreamPlayer" parent="." unique_id=2076566045]
+
+[node name="SFX7" type="AudioStreamPlayer" parent="." unique_id=56616660]
+
+[node name="SFX8" type="AudioStreamPlayer" parent="." unique_id=1982706283]
+
+[node name="SFX9" type="AudioStreamPlayer" parent="." unique_id=786727783]
+
+[node name="SFX10" type="AudioStreamPlayer" parent="." unique_id=1668383243]
+
+[connection signal="finished" from="Music" to="." method="_on_music_finished"]

@@ -2,9 +2,10 @@ extends CharacterBody2D
 
 var morreu := false
 
-var speed_inicial = 450.0
-var speed_atual = 450.0
+var speed_inicial = 750.0
+var speed_atual = 750.0
 const CHAIN_MAX_LENGTH = 800.0
+const CHAIN_MAX_STRETCH = 500.0
 const JUMP_VELOCITY = -600.0
 const MAX_JUMPS = 2
 const JUMP_CUT_MULTIPLIER: float = 0.4 # Quanto menor, mais seco/baixo é o pulo ao soltar o botão rapidamente (experimente entre 0.3 e 0.5)
@@ -99,8 +100,8 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if !morreu:
 		var pontos_deste_frame := 0.0
-		if global_position.y > 1580:
-			morrer()
+		#if global_position.y > 1580:
+		#	morrer()
 		if dash_cooldown_timer > 0:
 			dash_cooldown_timer -= delta
 		else:
@@ -129,7 +130,7 @@ func _physics_process(delta: float) -> void:
 				sprite.play("Hooked")
 			# Verifica se o gancho esticou além do limite máximo OU se o jogador já passou para a frente do ponto de ancoragem
 			var passou_do_limite: bool = chain.current_length > CHAIN_MAX_LENGTH
-			var passou_do_ponto_x: bool = chain.global_position.x > chain.tip.x + 250.0 # Margem de 250px após passar do ponto
+			var passou_do_ponto_x: bool = chain.global_position.x > chain.tip.x + CHAIN_MAX_STRETCH # Margem de 250px após passar do ponto
 			
 			if passou_do_limite or passou_do_ponto_x:
 				soltar_corrente()
@@ -224,6 +225,7 @@ func _physics_process(delta: float) -> void:
 				velocity.y = JUMP_VELOCITY
 				jump_count += 1
 				no_chao = false # Desgruda do chão imediatamente ao pular
+				AudioManager.play_sfx_playerJump()
 		
 		if Input.is_action_just_released("Jump") and velocity.y < 0:
 			velocity.y *= JUMP_CUT_MULTIPLIER
@@ -319,7 +321,7 @@ func verificar_colisao_parede() -> void:
 			return
 	
 	# Só verifica se entalou depois que o personagem já embalou além da velocidade inicial (450.0)
-	if speed_atual > 455.0 and get_real_velocity().x < speed_atual * 0.25 and !is_hooking:
+	if speed_atual > (speed_inicial + 5) and get_real_velocity().x < speed_atual * 0.25 and !is_hooking:
 		morrer()
 
 			
@@ -354,14 +356,15 @@ func atirar_corrente() -> void:
 	chain.shoot(target_dir)
 	if !is_hooking:
 		is_hooking = true
+	AudioManager.play_sfx_playerHook()
 
 func morrer() -> void:
+	AudioManager.play_sfx_playerHit()
 	morreu = true
 	particulas_poeira.emitting = false
 	sprite.play("Death")
 	# 1. Envia a pontuação para o script global
 	GameManager.atualizar_pontuacao(roundi(pontuacao))
-	print(pontuacao)
 	
 	# 2. Desativa o processamento do Player para ele não se mover nem receber inputs
 	#set_physics_process(false)
@@ -382,6 +385,7 @@ func start_dash():
 	no_chao = false
 	dash_cooldown_timer = DASH_COOLDOWN_MAX
 	$PensamentoDash.iniciar_cooldown_visual()
+	AudioManager.play_sfx_playerDash()
 	#if jump_count > 0:
 		#jump_count -= 1
 
@@ -397,6 +401,7 @@ func start_slide():
 		
 	# Move a caixa de colisão para baixo para manter os "pés" no chão
 	collision_shape.position.y = posicao_y_normal + OFFSET_Y_SLIDE
+	AudioManager.play_sfx_playerSlide()
 
 func end_slide():
 	raycastTeto.force_raycast_update()
@@ -440,7 +445,6 @@ func atualizar_ui_pontuacao() -> void:
 			label_pontuacao.label_settings.font_size = tamanho_atual
 
 
-
 func addPontosEnemyKilled() -> void:
 	comboInimigosKilled += 1
 	pontuacao += 100 * comboInimigosKilled
@@ -459,3 +463,10 @@ func zeraComboCoin() -> void:
 
 func getSpeedIncrease() -> float:
 	return speed_atual - 450
+
+func _on_animated_sprite_2d_frame_changed() -> void:
+	# Só toca se estiver na animação de corrida e no chão
+	if sprite.animation == "Running" and no_chao:
+		# Troque [1, 4] pelos números dos frames em que os pés tocam o chão
+		if sprite.frame in [1, 3]:
+			AudioManager.play_sfx_playerWalk()

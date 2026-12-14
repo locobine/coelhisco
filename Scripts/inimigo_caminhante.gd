@@ -20,22 +20,33 @@ var direcao: float = 1.0 # 1 para a direita, -1 para a esquerda
 var vivo := true
 var velocidade_y: float = 0.0
 var velocidade_x: float = 0.0
+var timer_inversao: float = 0.0
+const COOLDOWN_INVERSAO: float = 0.15 # Impede que ele trave vibrando na quina
 
 func _ready() -> void:
 	# Garante que os RayCasts detetam colisões logo no início
 	raycast_chao.enabled = true
 	raycast_frente.enabled = true
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if vivo:
+		if timer_inversao > 0.0:
+			timer_inversao -= delta
+			
+		_mover(delta)
+		
+		# Força os RayCasts a lerem a posição exata após o movimento deste frame
+		raycast_chao.force_raycast_update()
+		raycast_frente.force_raycast_update()
+		
 		_atualizar_posicao_no_chao()
 		_atualizar_rotacao_sprite(delta)
 		_verificar_abismo()
-		_mover(delta)
 	else:
 		velocidade_y += gravidade_morte * delta
 		position.y += velocidade_y * delta
 		position.x += velocidade_x * delta
+
 	# Limpeza de segurança caso o player passe voando muito alto por cima do inimigo
 	var camera := get_viewport().get_camera_2d()
 	if camera and global_position.x < camera.get_screen_center_position().x - 2000.0:
@@ -58,18 +69,21 @@ func _mover(delta: float) -> void:
 	position.x += direcao * velocidade * delta
 
 func _verificar_abismo() -> void:
-	# Se o RayCast da frente não estiver a colidir, significa que o chão acabou
-	if not raycast_frente.is_colliding():
+	# Só permite inverter se o cooldown já passou
+	if not raycast_frente.is_colliding() and timer_inversao <= 0.0:
 		_inverter_direcao()
 
+
 func _inverter_direcao() -> void:
+	timer_inversao = COOLDOWN_INVERSAO
 	direcao *= -1.0
 	
-	# Inverte visualmente o sprite (funciona tanto para Sprite2D como AnimatedSprite2D)
 	sprite.flip_h = (direcao == -1.0)
-	
-	# Move o RayCast da frente para o lado oposto (se estava em x=20, vai para x=-20)
 	raycast_frente.position.x *= -1.0
+	
+	# Dá um micro-empurrão na nova direção para tirar ele de cima da quina
+	position.x += direcao * 2.0
+	raycast_frente.force_raycast_update()
 
 func _atualizar_posicao_no_chao() -> void:
 	# Usa o RayCast central para colar o inimigo verticalmente ao chão
@@ -102,6 +116,7 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 		# Adiciona na cena principal (fase) para não sumir junto com o inimigo
 		get_tree().current_scene.add_child(efeito)
 		GameManager.tremer_camera(12.0, 8.0)
+		AudioManager.play_sfx_enemyDie()
 		queue_free()
 		return
 		
@@ -141,10 +156,14 @@ func morrer() -> void:
 	$area_matavel.set_deferred("monitoring", false)
 
 func _on_area_morrivel_area_entered(area: Area2D) -> void:
+	if !vivo:
+		return
+	
 	if area.is_in_group("HitboxDash"):
 		if player.has_method("getIsDashing") and player.getIsDashing():
 			if player.has_method("addPontosEnemyKilled"):
 				player.addPontosEnemyKilled()
 				GameManager.aplicar_hitstop(0.05, 0.1)
 				GameManager.tremer_camera(12.0, 8.0)
+				AudioManager.play_sfx_enemyHit()
 			morrer()
