@@ -52,7 +52,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"DJump1",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -63,7 +63,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"DJump2",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -74,7 +74,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"DJump3",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -265,7 +265,7 @@ position = Vector2(0, 22)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1710414656]
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_23o0p")
-animation = &"Dashing"
+animation = &"DJump1"
 autoplay = "Running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416090841]
