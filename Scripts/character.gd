@@ -243,10 +243,10 @@ func _physics_process(delta: float) -> void:
 			else:
 				if velocity.y < 0:
 				# Pulling down isn't as strong
-					velocity.y *= 0.95
+					velocity.y *= 1.05
 				else:
 				# Pulling up is stronger
-					velocity.y *= 1.05
+					velocity.y *= 1.07
 		
 		
 		speed_atual += aceleracao_por_segundo * delta

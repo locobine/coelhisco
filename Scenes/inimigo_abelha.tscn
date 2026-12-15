@@ -71,7 +71,8 @@ _data = {
 script = ExtResource("1_eumah")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1620732853]
-scale = Vector2(0.25, 0.25)
+position = Vector2(3, 0)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_0cr4r")
 autoplay = "default"
 
