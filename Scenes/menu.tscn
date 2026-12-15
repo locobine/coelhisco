@@ -104,7 +104,7 @@ offset_right = -51.0
 offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "Por Aléxis Agra e Angelo Almeida"
+text = "Por Alexis Agra e Angelo Almeida"
 label_settings = SubResource("LabelSettings_arp66")
 
 [node name="Label5" type="Label" parent="CanvasLayer" unique_id=1868636490]
@@ -112,6 +112,6 @@ offset_left = 22.0
 offset_top = 19.0
 offset_right = 177.0
 offset_bottom = 52.0
-text = "M = Silenciar Áudio
+text = "M = Silenciar Audio
 C = Creditos"
 label_settings = SubResource("LabelSettings_gdukd")
