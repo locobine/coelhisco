@@ -86,9 +86,9 @@ func play_sfx_playerHit():
 	play_sfx(sfx_playerHit)
 
 func play_sfx_playerWalk():
-	play_sfx(sfx_playerWalk, 0.35, 0.2)
+	play_sfx(sfx_playerWalk, 0.20, 0.10)
 
-func play_sfx(audio: AudioStream, volume: float = 1.0, variacao_pitch: float = 0.1) -> void:
+func play_sfx(audio: AudioStream, volume: float = 0.35, variacao_pitch: float = 0.1) -> void:
 	if mute or audio == null:
 		return
 		
@@ -126,7 +126,7 @@ func fade_out_music(duracao: float = 0.5) -> void:
 	await tween.finished
 	$Music.stop()
 	# Restaura o volume padrão para a próxima música tocar na altura normal
-	$Music.volume_linear = 1.0
+	$Music.volume_linear = 0.35
 
 func _on_music_finished() -> void:
 	play_music()
