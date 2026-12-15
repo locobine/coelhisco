@@ -81,6 +81,9 @@ func trocar_pra_menuIni() -> void:
 func trocar_pra_gameplay() -> void:
 	#get_tree().change_scene_to_file("res://Scenes/main.tscn")
 	SceneTransition.trocar_cena_com_fade("res://Scenes/main.tscn", 0.6)
+	
+func trocar_pra_creditos() -> void:
+	SceneTransition.trocar_cena_com_fade("res://Scenes/menu_credits.tscn", 0.6)
 
 func reseta_vidas() -> void:
 	vidas_restantes = vidas_maximas

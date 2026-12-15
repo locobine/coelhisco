@@ -1,0 +1,306 @@
+[gd_scene format=3 uid="uid://dw8xiro7kmux2"]
+
+[ext_resource type="FontFile" uid="uid://brfjw7xksmem4" path="res://Spritesheets/Resources/titulos.ttf" id="1_6tr0g"]
+[ext_resource type="Script" uid="uid://cs2s7yd0i7h06" path="res://Scripts/menu_credits.gd" id="1_ue7ih"]
+[ext_resource type="FontFile" uid="uid://uutjr5aqdboi" path="res://Spritesheets/Resources/textos.ttf" id="2_ue7ih"]
+[ext_resource type="Texture2D" uid="uid://7q6xrt4m1v4r" path="res://Spritesheets/Assets/BackGround_Papel.png" id="3_dff6u"]
+[ext_resource type="Texture2D" uid="uid://dy0i4gerj2qe5" path="res://Spritesheets/Inimigos/Urso(1).png" id="4_sg0k4"]
+[ext_resource type="Texture2D" uid="uid://dsbae5oujnf22" path="res://Spritesheets/Inimigos/Capivara1.png" id="5_pue50"]
+[ext_resource type="Texture2D" uid="uid://dklyqbnncp8ax" path="res://Spritesheets/Inimigos/Abelha1.png" id="6_04was"]
+[ext_resource type="Texture2D" uid="uid://c01scujt88gok" path="res://Spritesheets/Inimigos/Raposa1.png" id="7_4fcho"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mjw33"]
+font = ExtResource("1_6tr0g")
+font_size = 100
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o7gju"]
+font = ExtResource("1_6tr0g")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0cr4r"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_arp66"]
+font = ExtResource("1_6tr0g")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gdukd"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_46hu0"]
+font = ExtResource("1_6tr0g")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0xaw1"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pd2m2"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vl4xs"]
+font = ExtResource("1_6tr0g")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tnldy"]
+font = ExtResource("1_6tr0g")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jk8hv"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ktf28"]
+font = ExtResource("1_6tr0g")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uptpt"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ccslx"]
+font = ExtResource("1_6tr0g")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_30to3"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_aluel"]
+font = ExtResource("1_6tr0g")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xsevk"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xukct"]
+font = ExtResource("2_ue7ih")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0g8i4"]
+font = ExtResource("1_6tr0g")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[node name="menuCredits" type="Control" unique_id=302837552]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ue7ih")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1428217621]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1129994267]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1461068342]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Label18" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=920871228]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Credits"
+label_settings = SubResource("LabelSettings_mjw33")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1566601689]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Artist"
+label_settings = SubResource("LabelSettings_o7gju")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1360562678]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Aléxis Agra"
+label_settings = SubResource("LabelSettings_0cr4r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=665965832]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Programmer"
+label_settings = SubResource("LabelSettings_arp66")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1332277631]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Angelo Almeida"
+label_settings = SubResource("LabelSettings_gdukd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1372040769]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Game Designers"
+label_settings = SubResource("LabelSettings_46hu0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2048579508]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Aléxis Agra"
+label_settings = SubResource("LabelSettings_0xaw1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1443187031]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Angelo Almeida"
+label_settings = SubResource("LabelSettings_pd2m2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label8" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=283621473]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Assets Used"
+label_settings = SubResource("LabelSettings_vl4xs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label9" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1721633236]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Gameplay Music"
+label_settings = SubResource("LabelSettings_tnldy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label10" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=761840453]
+layout_mode = 2
+size_flags_vertical = 1
+text = "continue_theme - Cleyton Kauffman"
+label_settings = SubResource("LabelSettings_jk8hv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label11" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=402650595]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Defeat Menu Music"
+label_settings = SubResource("LabelSettings_ktf28")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label12" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1115861664]
+layout_mode = 2
+size_flags_vertical = 1
+text = "SuperHero_original - Cleyton Kauffman"
+label_settings = SubResource("LabelSettings_uptpt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label13" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=769176506]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_ccslx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label14" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1834886823]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Legends - Kim Lightyear"
+label_settings = SubResource("LabelSettings_30to3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label15" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1304181995]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Fonts"
+label_settings = SubResource("LabelSettings_aluel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label16" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=976024020]
+layout_mode = 2
+size_flags_vertical = 1
+text = "hapole_pencil - Hapole Lee Jinam"
+label_settings = SubResource("LabelSettings_xsevk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label17" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1247931778]
+layout_mode = 2
+size_flags_vertical = 1
+text = "QuickPencil-Regular - Marcus Melton"
+label_settings = SubResource("LabelSettings_xukct")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=1774352801]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Esc para voltar"
+label_settings = SubResource("LabelSettings_0g8i4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1761573603]
+z_index = -1
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_dff6u")
+metadata/_edit_use_anchors_ = true
+
+[node name="Urso(1)" type="Sprite2D" parent="." unique_id=707651249]
+position = Vector2(1532, 594)
+texture = ExtResource("4_sg0k4")
+
+[node name="Capivara1" type="Sprite2D" parent="." unique_id=711366836]
+position = Vector2(619, 810)
+texture = ExtResource("5_pue50")
+
+[node name="Abelha1" type="Sprite2D" parent="." unique_id=740416614]
+position = Vector2(1260, 147)
+texture = ExtResource("6_04was")
+
+[node name="Raposa1" type="Sprite2D" parent="." unique_id=915720668]
+position = Vector2(375, 285)
+texture = ExtResource("7_4fcho")

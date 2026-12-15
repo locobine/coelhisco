@@ -112,5 +112,6 @@ offset_left = 22.0
 offset_top = 19.0
 offset_right = 177.0
 offset_bottom = 52.0
-text = "M = Silenciar Áudio"
+text = "M = Silenciar Áudio
+C = Creditos"
 label_settings = SubResource("LabelSettings_gdukd")

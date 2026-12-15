@@ -12,6 +12,8 @@ func _input(event: InputEvent) -> void:
 		get_tree().quit()
 	elif apertou_tecla and event.keycode == KEY_M:
 		AudioManager.toggleMute()
+	elif apertou_tecla and event.keycode == KEY_C:
+		GameManager.trocar_pra_creditos()
 	elif apertou_tecla or apertou_mouse or apertou_controle:
 		AudioManager.play_sfx_select()
 		GameManager.trocar_pra_gameplay()
