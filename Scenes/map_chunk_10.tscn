@@ -13,7 +13,7 @@ tile_set = ExtResource("1_7tgjp")
 position = Vector2(2097, 0)
 
 [node name="Enemy_Spawner" parent="." unique_id=733692728 instance=ExtResource("2_6ueo1")]
-position = Vector2(972, 546)
+position = Vector2(985, 545)
 
 [node name="Enemy_Spawner2" parent="." unique_id=1012420150 instance=ExtResource("2_6ueo1")]
 position = Vector2(1105, 882)

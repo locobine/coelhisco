@@ -10,8 +10,8 @@ const JUMP_VELOCITY = -600.0
 const MAX_JUMPS = 2
 const JUMP_CUT_MULTIPLIER: float = 0.4 # Quanto menor, mais seco/baixo é o pulo ao soltar o botão rapidamente (experimente entre 0.3 e 0.5)
 
-const DASH_SPEED = 300.0
-const DASH_DURATION = 0.5
+const DASH_SPEED = 305.0
+const DASH_DURATION = 0.55
 const DASH_COOLDOWN_MAX = 1.2  # Tempo de espera em segundos entre um dash e outro
 var dash_cooldown_timer = 0.0  # Cronômetro que vai diminuindo até chegar a 0
 
@@ -243,7 +243,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				if velocity.y < 0:
 				# Pulling down isn't as strong
-					velocity.y *= 1.05
+					velocity.y *= 1.0
 				else:
 				# Pulling up is stronger
 					velocity.y *= 1.07
